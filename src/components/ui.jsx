@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { House, ExternalLink } from 'lucide-react'
+import { appUrl, opensInApp } from '../lib/youtube.js'
 
 export function TopBar({ onHome, children, right }) {
   return (
@@ -14,10 +15,16 @@ export function TopBar({ onHome, children, right }) {
   )
 }
 
-export function YouTubeLink({ href, className = '', label = '유튜브에서 보기' }) {
-  if (!href) return null
+// id와 시각을 주면 패드·폰은 유튜브 앱, PC는 새 탭으로 연다
+export function YouTubeLink({ id, t, className = '', label = '유튜브에서 보기' }) {
+  if (!id) return null
+  const inApp = opensInApp()
   return (
-    <a className={`yt-link ${className}`} href={href} target="_blank" rel="noopener noreferrer">
+    <a
+      className={`yt-link ${className}`}
+      href={appUrl(id, t)}
+      {...(inApp ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+    >
       <ExternalLink size={18} aria-hidden="true" />
       <span>{label}</span>
     </a>

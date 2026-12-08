@@ -15,10 +15,14 @@ import {
   Minus,
   X,
   Save,
+  ScanSearch,
+  LoaderCircle,
+  Ban,
 } from 'lucide-react'
 import { TopBar, ConfirmDialog, YouTubeLink } from '../components/ui.jsx'
 import { useYouTubePlayer } from '../lib/useYouTube.js'
-import { parseYouTube, watchUrl } from '../lib/youtube.js'
+import { parseYouTube } from '../lib/youtube.js'
+import { checkEmbed, useEmbedStatus, getEmbedStatus } from '../lib/embed.js'
 import { formatTime, parseTime } from '../lib/time.js'
 import { emptySong, exportFile, sanitize, uid, playableSongs } from '../lib/storage.js'
 
@@ -186,10 +190,13 @@ export default function Admin({ data, setData, saved, onHome, onResetDefaults, n
                   분류 지우기
                 </button>
               </div>
-              <p className="muted small">
-                게임에 쓸 수 있는 노래 {playableSongs(sel).length}곡 · 이번 판은 {Math.min(sel.questionCount, playableSongs(sel).length)}문제
-                {sel.questionCount > playableSongs(sel).length && ' (노래 수만큼만 나와요)'}
-              </p>
+              <div className="cat-meta-row">
+                <p className="muted small">
+                  게임에 쓸 수 있는 노래 {playableSongs(sel).length}곡 · 이번 판은 {Math.min(sel.questionCount, playableSongs(sel).length)}문제
+                  {sel.questionCount > playableSongs(sel).length && ' (노래 수만큼만 나와요)'}
+                </p>
+                <CheckAll songs={sel.songs} key={sel.id} />
+              </div>
 
               <ul className="song-list">
                 {sel.songs.length === 0 && <li className="empty">노래가 아직 없어요. 아래 [노래 추가]를 눌러 주세요.</li>}
@@ -276,14 +283,8 @@ function SongItem({ song, open, onToggle, onChange, onPreview, onDelete }) {
     <li className={`song-item ${open ? 'is-open' : ''}`}>
       <button type="button" className="song-summary" onClick={onToggle} aria-expanded={open}>
         <span className="song-label">{label}</span>
-        <span className={`chip ${quiz ? 'chip-ok' : 'chip-no'}`}>
-          {quiz ? <CircleCheck size={16} aria-hidden="true" /> : <CircleAlert size={16} aria-hidden="true" />}
-          맞출 노래
-        </span>
-        <span className={`chip ${singOwn ? 'chip-ok' : sing ? 'chip-soft' : 'chip-no'}`}>
-          {sing ? <CircleCheck size={16} aria-hidden="true" /> : <CircleAlert size={16} aria-hidden="true" />}
-          {singOwn ? '부를 노래' : sing ? '부를 노래(같은 링크)' : '부를 노래'}
-        </span>
+        <LinkChip kind="quiz" id={quiz?.id} />
+        <LinkChip kind="sing" id={sing?.id} same={!singOwn && !!sing} />
         <ChevronDown size={22} className="song-caret" aria-hidden="true" />
       </button>
 
@@ -323,6 +324,7 @@ function SongItem({ song, open, onToggle, onChange, onPreview, onDelete }) {
             </legend>
             <div className="form-row">
               <UrlField
+                kind="quiz"
                 value={song.quiz.url}
                 onChange={(url) => {
                   const p = parseYouTube(url)
@@ -339,6 +341,7 @@ function SongItem({ song, open, onToggle, onChange, onPreview, onDelete }) {
             </legend>
             <div className="form-row">
               <UrlField
+                kind="sing"
                 value={song.sing.url}
                 placeholder="비우면 맞출 노래 링크를 써요"
                 onChange={(url) => {
@@ -365,7 +368,7 @@ function SongItem({ song, open, onToggle, onChange, onPreview, onDelete }) {
           </fieldset>
 
           <div className="form-foot">
-            <YouTubeLink href={quiz && watchUrl(quiz.id, song.quiz.start)} label="맞출 노래 유튜브에서 보기" />
+            <YouTubeLink id={quiz?.id} t={song.quiz.start} label="맞출 노래 유튜브에서 보기" />
             <button type="button" className="btn btn-danger-ghost btn-sm" onClick={onDelete}>
               <Trash2 size={18} aria-hidden="true" />
               노래 지우기
@@ -430,8 +433,16 @@ function AliasInput({ label, values, onChange, placeholder }) {
   )
 }
 
-function UrlField({ value, onChange, placeholder = 'https://youtu.be/...' }) {
-  const bad = value.trim() && !parseYouTube(value)
+function UrlField({ kind, value, onChange, placeholder = 'https://youtu.be/...' }) {
+  const parsed = parseYouTube(value)
+  const bad = value.trim() && !parsed
+  const id = parsed?.id
+  // 링크가 바뀌면 잠시 뒤 사이트 안에서 재생되는지 확인
+  useEffect(() => {
+    if (!id) return
+    const t = setTimeout(() => checkEmbed(id), 600)
+    return () => clearTimeout(t)
+  }, [id])
   return (
     <label className="field-label grow">
       유튜브 링크
@@ -444,7 +455,138 @@ function UrlField({ value, onChange, placeholder = 'https://youtu.be/...' }) {
         onChange={(e) => onChange(e.target.value)}
       />
       {bad && <span className="field-error">유튜브 링크가 아니에요. youtu.be/… 또는 youtube.com/watch?v=… 형식으로 넣어 주세요.</span>}
+      {id && <EmbedNote kind={kind} id={id} />}
     </label>
+  )
+}
+
+const EMBED_TEXT = {
+  checking: '사이트 안에서 재생되는지 확인하는 중…',
+  ok: '사이트 안에서 재생돼요.',
+  missing: '영상을 찾을 수 없어요. 링크를 확인해 주세요.',
+  unknown: '재생되는지 확인하지 못했어요. 인터넷 연결을 확인하고 다시 확인해 주세요.',
+}
+
+function EmbedNote({ kind, id }) {
+  const status = useEmbedStatus(id)
+  if (!status) return null
+  const text =
+    status === 'blocked'
+      ? kind === 'quiz'
+        ? '사이트 안 재생이 막힌 영상이에요. 맞출 노래는 화면을 가리고 소리만 들어야 해서 같은 노래의 다른 영상(공식 뮤직비디오, 가수 이름 뒤에 ‘- Topic’이 붙은 음원 등)으로 바꿔 주세요.'
+        : '사이트 안 재생이 막힌 영상이에요. 부르기 화면에서 [도입]·[후렴]·[2절 후렴]을 누르면 패드에서는 유튜브 앱으로 열려요.'
+      : EMBED_TEXT[status]
+  const tone = status === 'ok' ? 'is-ok' : status === 'checking' ? '' : status === 'blocked' && kind === 'sing' ? 'is-warn' : 'is-bad'
+  return (
+    <span className={`embed-note ${tone}`} role="status">
+      {status === 'checking' ? (
+        <LoaderCircle size={16} className="spin" aria-hidden="true" />
+      ) : status === 'ok' ? (
+        <CircleCheck size={16} aria-hidden="true" />
+      ) : status === 'blocked' ? (
+        <Ban size={16} aria-hidden="true" />
+      ) : (
+        <CircleAlert size={16} aria-hidden="true" />
+      )}
+      <span>{text}</span>
+      {status !== 'checking' && (
+        <button
+          type="button"
+          className="embed-recheck"
+          onClick={(e) => {
+            e.preventDefault()
+            checkEmbed(id, { force: true })
+          }}
+        >
+          다시 확인
+        </button>
+      )}
+    </span>
+  )
+}
+
+// 요약 줄: 링크가 있는지 + 사이트 안 재생 확인 결과
+function LinkChip({ kind, id, same }) {
+  const status = useEmbedStatus(id)
+  const name = kind === 'quiz' ? '맞출 노래' : same ? '부를 노래(같은 링크)' : '부를 노래'
+  if (!id)
+    return (
+      <span className="chip chip-no">
+        <CircleAlert size={16} aria-hidden="true" />
+        {name} 링크 없음
+      </span>
+    )
+  if (status === 'blocked')
+    return (
+      <span className={`chip ${kind === 'quiz' ? 'chip-no' : 'chip-warn'}`}>
+        <Ban size={16} aria-hidden="true" />
+        {kind === 'quiz' ? `${name} 재생 막힘` : `${name} 앱으로 열림`}
+      </span>
+    )
+  if (status === 'missing')
+    return (
+      <span className="chip chip-no">
+        <CircleAlert size={16} aria-hidden="true" />
+        {name} 영상 없음
+      </span>
+    )
+  return (
+    <span className={`chip ${status === 'ok' ? 'chip-ok' : 'chip-soft'}`}>
+      {status === 'checking' ? <LoaderCircle size={16} className="spin" aria-hidden="true" /> : <CircleCheck size={16} aria-hidden="true" />}
+      {name}
+    </span>
+  )
+}
+
+// 분류의 모든 영상을 차례로 확인
+function CheckAll({ songs }) {
+  const [run, setRun] = useState(null) // { done, total } | null
+  const [summary, setSummary] = useState(null)
+  const ids = [
+    ...new Set(
+      songs.flatMap((s) => {
+        const q = parseYouTube(s.quiz.url)?.id
+        const g = parseYouTube(s.sing.url)?.id
+        return [q, g].filter(Boolean)
+      }),
+    ),
+  ]
+  const start = async () => {
+    setSummary(null)
+    setRun({ done: 0, total: ids.length })
+    for (let i = 0; i < ids.length; i++) {
+      await checkEmbed(ids[i], { force: true })
+      setRun({ done: i + 1, total: ids.length })
+    }
+    const quizBlocked = songs.filter((s) => getEmbedStatus(parseYouTube(s.quiz.url)?.id) === 'blocked').length
+    const singBlocked = songs.filter((s) => {
+      const id = (parseYouTube(s.sing.url) || parseYouTube(s.quiz.url))?.id
+      return getEmbedStatus(id) === 'blocked'
+    }).length
+    const unknown = ids.filter((id) => getEmbedStatus(id) === 'unknown').length
+    setRun(null)
+    setSummary({ quizBlocked, singBlocked, unknown })
+  }
+  return (
+    <div className="check-all">
+      <button type="button" className="btn btn-secondary btn-sm" onClick={start} disabled={!!run || ids.length === 0}>
+        {run ? <LoaderCircle size={18} className="spin" aria-hidden="true" /> : <ScanSearch size={18} aria-hidden="true" />}
+        {run ? `확인 중 ${run.done}/${run.total}` : '사이트 안 재생 전체 확인'}
+      </button>
+      {summary && (
+        <p className={`small ${summary.quizBlocked ? 'text-bad' : 'text-ok'}`} role="status">
+          {summary.quizBlocked === 0 && summary.singBlocked === 0 && summary.unknown === 0
+            ? '모두 사이트 안에서 재생돼요.'
+            : [
+                summary.quizBlocked && `맞출 노래 ${summary.quizBlocked}곡은 꼭 다른 영상으로 바꿔 주세요`,
+                summary.singBlocked && `부를 노래 ${summary.singBlocked}곡은 유튜브 앱으로 열려요`,
+                summary.unknown && `${summary.unknown}개는 확인하지 못했어요`,
+              ]
+                .filter(Boolean)
+                .join(' · ')}
+        </p>
+      )}
+    </div>
   )
 }
 

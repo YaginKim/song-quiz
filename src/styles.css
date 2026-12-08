@@ -973,6 +973,20 @@ a {
 .cover-error svg {
   color: var(--warn);
 }
+.external-msg svg {
+  color: var(--yellow);
+}
+.external-msg .cover-sub b {
+  color: var(--text);
+}
+.external-msg .yt-link {
+  pointer-events: auto;
+  margin-top: 4px;
+}
+.btn-external {
+  text-decoration: none;
+}
+
 .cover-sub {
   color: var(--muted);
   font-weight: 500;
@@ -1694,6 +1708,10 @@ a {
   background: rgba(201, 211, 227, 0.1);
   color: var(--muted);
 }
+.chip-warn {
+  background: rgba(255, 210, 63, 0.14);
+  color: var(--yellow);
+}
 .chip-no {
   background: rgba(255, 92, 108, 0.14);
   color: #ff8a95;
@@ -1762,6 +1780,73 @@ a {
 .alias-chip .btn-mini {
   width: 44px;
   height: 44px;
+}
+
+.embed-note {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.embed-note svg {
+  flex: none;
+}
+.embed-note.is-ok {
+  color: var(--mint);
+}
+.embed-note.is-warn {
+  color: var(--yellow);
+}
+.embed-note.is-bad {
+  color: #ff8a95;
+}
+.embed-note > span {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.embed-recheck {
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cat-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.check-all {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.text-ok {
+  color: var(--mint);
+  font-weight: 700;
+}
+.text-bad {
+  color: #ff8a95;
+  font-weight: 700;
+}
+.spin {
+  animation: spin 900ms linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .form-group {

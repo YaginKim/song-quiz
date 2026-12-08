@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { Pause, Play, Check, ChevronRight, Mic, CircleAlert } from 'lucide-react'
+import { Pause, Play, Check, ChevronRight, Mic, ExternalLink } from 'lucide-react'
 import { TopBar, YouTubeLink } from '../components/ui.jsx'
 import { useYouTubePlayer, YT_STATE, errorMessage } from '../lib/useYouTube.js'
-import { parseYouTube, watchUrl } from '../lib/youtube.js'
+import { parseYouTube, appUrl, watchUrl, opensInApp, devicePlatform } from '../lib/youtube.js'
+import { useEmbedStatus, reportEmbedError } from '../lib/embed.js'
 
 const SECTIONS = [
   { key: 'intro', label: '도입' },
@@ -12,17 +13,30 @@ const SECTIONS = [
 
 export default function Sing({ onHome, category, song, winner, players, isLast, onDone }) {
   const hostRef = useRef(null)
-  const { playerRef, ready, state, error } = useYouTubePlayer(hostRef)
+  const noHost = useRef(null)
   const video = parseYouTube(song.sing.url) || parseYouTube(song.quiz.url)
+  const known = useEmbedStatus(video?.id)
+  // 관리자 화면에서 이미 "막힘"으로 확인된 영상은 사이트 안 재생을 시도하지 않는다
+  const skipEmbed = known === 'blocked'
+  const { playerRef, ready, state, error } = useYouTubePlayer(skipEmbed ? noHost : hostRef)
   const first = SECTIONS.map((s) => song.sing[s.key]).find((v) => v !== null && v !== undefined) ?? 0
   const [section, setSection] = useState(null)
   const [friends, setFriends] = useState([])
   const [lastTime, setLastTime] = useState(first)
 
+  const external = skipEmbed || !!error // 사이트 안에서 못 틀면 유튜브 앱(PC는 새 탭)으로
+  const inApp = opensInApp()
+  const ios = devicePlatform() === 'ios'
+
   useEffect(() => {
-    if (ready && video) playerRef.current?.cueVideoById({ videoId: video.id, startSeconds: first })
+    if (ready && video && !external) playerRef.current?.cueVideoById({ videoId: video.id, startSeconds: first })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready])
+
+  useEffect(() => {
+    if (error && video) reportEmbedError(video.id, error)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [error])
 
   const playing = state === YT_STATE.PLAYING || state === YT_STATE.BUFFERING
 
@@ -47,6 +61,7 @@ export default function Sing({ onHome, category, song, winner, players, isLast, 
     setFriends((f) => (f.includes(id) ? f.filter((x) => x !== id) : f.length >= 2 ? f : [...f, id]))
 
   const others = players.filter((p) => p.id !== winner.id)
+  const where = inApp ? '유튜브 앱' : '유튜브(새 탭)'
 
   return (
     <main className="screen sing">
@@ -57,14 +72,32 @@ export default function Sing({ onHome, category, song, winner, players, isLast, 
       <section className="sing-body">
         <div className="sing-left">
           <div className="player-frame is-visible">
-            <div className="yt-host" ref={hostRef} />
-            {error && (
+            {!skipEmbed && <div className="yt-host" ref={hostRef} />}
+            {external && (
               <div className="cover cover-solid">
-                <div className="cover-msg cover-error">
-                  <CircleAlert size={32} aria-hidden="true" />
-                  <p>{errorMessage(error)}</p>
-                  <p className="cover-sub">[유튜브에서 보기]로 열어서 불러 주세요.</p>
+                <div className="cover-msg external-msg">
+                  <ExternalLink size={32} aria-hidden="true" />
+                  <p>
+                    {error && error !== 101 && error !== 150 ? errorMessage(error) : '이 영상은 사이트 안에서 재생이 막혀 있어요.'}
+                  </p>
+                  <p className="cover-sub">
+                    아래 [도입]·[후렴]·[2절 후렴]을 누르면 그 부분부터 <b>{where}</b>으로 열려요.
+                  </p>
+                  <p className="cover-sub">
+                    다 부르면 이 화면으로 돌아와 점수를 주세요.
+                    {ios && ' (아이패드: 화면 왼쪽 위 ‘◀ Safari’)'}
+                  </p>
+                  {inApp && video && (
+                    <a className="yt-link" href={watchUrl(video.id, lastTime)} target="_blank" rel="noopener noreferrer">
+                      유튜브 앱이 없으면 브라우저로 열기
+                    </a>
+                  )}
                 </div>
+              </div>
+            )}
+            {!external && !ready && (
+              <div className="cover cover-solid">
+                <p className="cover-label">영상 준비 중…</p>
               </div>
             )}
           </div>
@@ -72,6 +105,22 @@ export default function Sing({ onHome, category, song, winner, players, isLast, 
             {SECTIONS.map((s) => {
               const t = song.sing[s.key]
               const off = t === null || t === undefined
+              if (external && video && !off)
+                return (
+                  <a
+                    key={s.key}
+                    className={`btn btn-section btn-external ${section === s.key ? 'is-on' : ''}`}
+                    href={appUrl(video.id, t)}
+                    onClick={() => {
+                      setSection(s.key)
+                      setLastTime(t)
+                    }}
+                    {...(inApp ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+                  >
+                    {s.label}
+                    <ExternalLink size={18} aria-hidden="true" />
+                  </a>
+                )
               return (
                 <button
                   key={s.key}
@@ -85,11 +134,13 @@ export default function Sing({ onHome, category, song, winner, players, isLast, 
                 </button>
               )
             })}
-            <button type="button" className="btn btn-secondary btn-icon-text" onClick={toggle} disabled={!ready}>
-              {playing ? <Pause size={22} fill="currentColor" aria-hidden="true" /> : <Play size={22} fill="currentColor" aria-hidden="true" />}
-              {playing ? '일시정지' : '재생'}
-            </button>
-            <YouTubeLink href={video && watchUrl(video.id, lastTime)} />
+            {!external && (
+              <button type="button" className="btn btn-secondary btn-icon-text" onClick={toggle} disabled={!ready}>
+                {playing ? <Pause size={22} fill="currentColor" aria-hidden="true" /> : <Play size={22} fill="currentColor" aria-hidden="true" />}
+                {playing ? '일시정지' : '재생'}
+              </button>
+            )}
+            <YouTubeLink id={video?.id} t={lastTime} />
           </div>
         </div>
 

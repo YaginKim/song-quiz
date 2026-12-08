@@ -62,3 +62,26 @@ export function loadYouTubeApi() {
   })
   return apiPromise
 }
+
+// 패드·폰에서는 유튜브 앱으로 연다(로그인된 앱이 브라우저보다 편하다). PC는 새 탭.
+export function devicePlatform() {
+  const ua = navigator.userAgent || ''
+  // iPadOS는 데스크톱 Safari처럼 "MacIntel"로 보이므로 터치 지원으로 구분
+  const ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  if (ios) return 'ios'
+  if (/Android/i.test(ua)) return 'android'
+  return 'desktop'
+}
+
+export function appUrl(id, seconds) {
+  if (!id) return null
+  const t = Math.max(0, Math.floor(seconds || 0))
+  const query = `v=${id}${t ? `&t=${t}s` : ''}`
+  const p = devicePlatform()
+  if (p === 'ios') return `youtube://www.youtube.com/watch?${query}`
+  if (p === 'android')
+    return `intent://www.youtube.com/watch?${query}#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=${encodeURIComponent(watchUrl(id, t))};end`
+  return watchUrl(id, t)
+}
+
+export const opensInApp = () => devicePlatform() !== 'desktop'

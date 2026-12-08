@@ -14,15 +14,28 @@ import { FALLBACK, fetchDefaults, loadLocal, saveLocal, playableSongs, shuffle }
 // 게임이 진행 중인 화면: 처음으로 갈 때 확인을 묻는다
 const IN_GAME = ['count', 'names', 'category', 'quiz', 'sing', 'results']
 
+// 패드에서 유튜브 앱에 다녀오는 사이 Safari가 페이지를 새로 고쳐도 이어서 하도록
+// 진행 상태를 이 탭(sessionStorage)에 저장해 둔다
+const GAME_KEY = 'songQuiz.game.v1'
+function loadGame() {
+  try {
+    const g = JSON.parse(sessionStorage.getItem(GAME_KEY) || 'null')
+    return g && IN_GAME.includes(g.screen) ? g : null
+  } catch {
+    return null
+  }
+}
+
 export default function App() {
+  const [resume] = useState(loadGame)
   const [data, setDataRaw] = useState(null)
   const [saved, setSaved] = useState(true)
-  const [screen, setScreen] = useState('home')
-  const [players, setPlayers] = useState([])
-  const [count, setCount] = useState(null)
-  const [rounds, setRounds] = useState([]) // [{ categoryId, name, scores: { [playerId]: n } }]
-  const [game, setGame] = useState(null) // { category, queue, index }
-  const [winnerId, setWinnerId] = useState(null)
+  const [screen, setScreen] = useState(resume?.screen ?? 'home')
+  const [players, setPlayers] = useState(resume?.players ?? [])
+  const [count, setCount] = useState(resume?.count ?? null)
+  const [rounds, setRounds] = useState(resume?.rounds ?? []) // [{ categoryId, name, scores: { [playerId]: n } }]
+  const [game, setGame] = useState(resume?.game ?? null) // { category: { id, name }, queue, index }
+  const [winnerId, setWinnerId] = useState(resume?.winnerId ?? null)
   const [askHome, setAskHome] = useState(false)
   const [toast, setToast] = useState(null)
   const toastTimer = useRef(null)
@@ -41,6 +54,15 @@ export default function App() {
       return next
     })
   }, [])
+
+  useEffect(() => {
+    try {
+      if (IN_GAME.includes(screen)) sessionStorage.setItem(GAME_KEY, JSON.stringify({ screen, players, count, rounds, game, winnerId }))
+      else sessionStorage.removeItem(GAME_KEY)
+    } catch {
+      /* 저장 못 해도 게임은 계속 */
+    }
+  }, [screen, players, count, rounds, game, winnerId])
 
   const notify = useCallback((text) => {
     clearTimeout(toastTimer.current)
@@ -63,7 +85,7 @@ export default function App() {
 
   const startCategory = (cat) => {
     const songs = shuffle(playableSongs(cat)).slice(0, Math.min(cat.questionCount, playableSongs(cat).length))
-    setGame({ category: cat, queue: songs, index: 0 })
+    setGame({ category: { id: cat.id, name: cat.name }, queue: songs, index: 0 })
     setRounds((r) => [...r, { categoryId: cat.id, name: cat.name, scores: {} }])
     setScreen('quiz')
   }

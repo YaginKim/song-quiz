@@ -18,7 +18,8 @@ import { TopBar, Modal, YouTubeLink, Equalizer } from '../components/ui.jsx'
 import Scoreboard from '../components/Scoreboard.jsx'
 import Stamp from '../components/Stamp.jsx'
 import { useYouTubePlayer, YT_STATE, errorMessage } from '../lib/useYouTube.js'
-import { parseYouTube, watchUrl } from '../lib/youtube.js'
+import { parseYouTube } from '../lib/youtube.js'
+import { reportEmbedError } from '../lib/embed.js'
 import { checkAnswer } from '../lib/answer.js'
 
 const SLICE = 5
@@ -117,6 +118,12 @@ export default function Quiz({ onHome, category, song, index, total, players, ro
 
   useEffect(() => () => clearTimeout(tapTimer.current), [])
 
+  // 막힌 영상이면 관리자 화면에도 보이도록 기록
+  useEffect(() => {
+    if (error && video) reportEmbedError(video.id, error)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [error])
+
   const play = (from, to) => {
     const player = playerRef.current
     if (!player || !video) return
@@ -164,7 +171,7 @@ export default function Quiz({ onHome, category, song, index, total, players, ro
         onHome={onHome}
         right={
           <>
-          <YouTubeLink href={video && watchUrl(video.id, start)} />
+          <YouTubeLink id={video?.id} t={start} />
           <button type="button" className="btn btn-ghost" onClick={() => setStep('scores')}>
             <Trophy size={20} aria-hidden="true" />
             점수판
