@@ -1,8 +1,94 @@
 {
   "version": 1,
+  "updatedAt": 1796746356254,
   "categories": [
-    { "id": "c1", "name": "탑골공원", "questionCount": 10, "songs": [] },
-    { "id": "c2", "name": "노래방 순위", "questionCount": 10, "songs": [] },
-    { "id": "c3", "name": "K-POP", "questionCount": 10, "songs": [] }
+    {
+      "id": "c1",
+      "name": "탑골공원",
+      "questionCount": 10,
+      "songs": [
+        {
+          "id": "smxemvob4x494",
+          "artist": "싸이",
+          "title": "챔피언",
+          "artistAliases": [
+            "psy",
+            "박재성"
+          ],
+          "titleAliases": [
+            "champion",
+            "챔피온",
+            "쳄피언",
+            "참피언",
+            "참피온"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/SR7aiPTvmm0?si=5N9Phrf6M_69DW-O",
+            "start": 0
+          },
+          "sing": {
+            "url": "https://youtu.be/0bwwybgkR4E?si=mbPKIygr2g59RAtF",
+            "intro": 17,
+            "chorus": 52,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxemyrdyi3x1",
+          "artist": "동방신기",
+          "title": "미로틱",
+          "artistAliases": [
+            "tvxq",
+            "동방신기"
+          ],
+          "titleAliases": [
+            "mirotic",
+            "주문",
+            "주문 미로틱",
+            "주문-미로틱",
+            "주문미로틱"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/YP6Mck77J2c?si=7dAF9Fz9hhlVFamk",
+            "start": 0
+          },
+          "sing": {
+            "url": "https://youtu.be/K-SukFVUbD0?si=nUSQ6a4ajo9MN6Z8",
+            "intro": 0,
+            "chorus": 34,
+            "chorus2": 164
+          }
+        },
+        {
+          "id": "smxetiv5joqru",
+          "artist": "",
+          "title": "",
+          "artistAliases": [],
+          "titleAliases": [],
+          "quiz": {
+            "url": "",
+            "start": 0
+          },
+          "sing": {
+            "url": "",
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "name": "노래방 순위",
+      "questionCount": 10,
+      "songs": []
+    },
+    {
+      "id": "c3",
+      "name": "K-POP",
+      "questionCount": 10,
+      "songs": []
+    }
   ]
 }
