@@ -29,6 +29,7 @@ export function sanitize(data) {
   if (!data || !Array.isArray(data.categories)) throw new Error('형식이 맞지 않아요')
   return {
     version: 1,
+    updatedAt: num(data.updatedAt) ?? 0,
     categories: data.categories.map((c, i) => ({
       id: String(c.id || uid('c')),
       name: String(c.name || `분류 ${i + 1}`).slice(0, 30),
@@ -58,12 +59,6 @@ export const FALLBACK = sanitize({
     { id: 'c3', name: 'K-POP', questionCount: 10, songs: [] },
   ],
 })
-
-export async function fetchDefaults() {
-  const res = await fetch(`${import.meta.env.BASE_URL}songs.json`, { cache: 'no-store' })
-  if (!res.ok) throw new Error('기본 목록을 불러오지 못했어요')
-  return sanitize(await res.json())
-}
 
 export function loadLocal() {
   try {

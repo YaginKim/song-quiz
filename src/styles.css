@@ -1542,6 +1542,64 @@ a {
   flex: 1 1 260px;
 }
 
+.admin-tools-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-left: auto;
+}
+.admin-banner {
+  flex: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 10px var(--pad);
+  background: color-mix(in srgb, var(--yellow) 12%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--yellow) 40%, transparent);
+  color: var(--yellow);
+  font-weight: 600;
+  word-break: keep-all;
+}
+.admin-banner p {
+  flex: 1 1 280px;
+  color: var(--text);
+}
+.key-dialog {
+  width: min(620px, calc(100vw - 32px));
+}
+.key-reason {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(232, 71, 95, 0.14);
+  color: var(--text);
+  font-weight: 600;
+  word-break: keep-all;
+}
+.key-steps {
+  margin: 12px 0 16px;
+  padding-left: 1.4em;
+  display: grid;
+  gap: 6px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.key-steps a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.key-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.key-form .field {
+  flex: 1;
+  min-width: 0;
+}
 .save-state {
   display: inline-flex;
   align-items: center;

@@ -9,7 +9,8 @@ import Sing from './screens/Sing.jsx'
 import Results from './screens/Results.jsx'
 import Admin from './screens/Admin.jsx'
 import { ConfirmDialog, Toast } from './components/ui.jsx'
-import { FALLBACK, fetchDefaults, loadLocal, saveLocal, playableSongs, shuffle } from './lib/storage.js'
+import { FALLBACK, loadLocal, saveLocal, playableSongs, shuffle } from './lib/storage.js'
+import { fetchSite, loadMeta, saveMeta, sameList, publish } from './lib/sync.js'
 
 // 게임이 진행 중인 화면: 처음으로 갈 때 확인을 묻는다
 const IN_GAME = ['count', 'names', 'category', 'quiz', 'sing', 'results']
@@ -30,6 +31,9 @@ export default function App() {
   const [resume] = useState(loadGame)
   const [data, setDataRaw] = useState(null)
   const [saved, setSaved] = useState(true)
+  const [dirty, setDirty] = useState(false) // 이 기기에서 고쳤지만 사이트에 아직 안 올림
+  const [pending, setPending] = useState(0) // 올렸는데 사이트에 아직 반영 안 된 목록의 시각
+  const [siteNewer, setSiteNewer] = useState(null) // 안 올린 수정이 있는데 다른 기기가 더 새 목록을 올린 경우 그 목록
   const [screen, setScreen] = useState(resume?.screen ?? 'home')
   const [players, setPlayers] = useState(resume?.players ?? [])
   const [count, setCount] = useState(resume?.count ?? null)
@@ -40,12 +44,61 @@ export default function App() {
   const [toast, setToast] = useState(null)
   const toastTimer = useRef(null)
 
-  // 처음 열면: 이 기기에 저장된 목록 → 없으면 사이트 기본 목록
-  useEffect(() => {
-    const local = loadLocal()
-    if (local) setDataRaw(local)
-    else fetchDefaults().then(setDataRaw, () => setDataRaw(FALLBACK))
+  // 노래 목록은 사이트(songs.json)가 원본: 어느 기기에서 열어도 같은 목록.
+  // 이 기기에서 고치고 아직 안 올린 내용이 있을 때만 이 기기 목록을 쓴다.
+  const adopt = useCallback((site) => {
+    setDataRaw(site)
+    saveLocal(site)
+    saveMeta({ base: site.updatedAt, dirty: false })
+    setDirty(false)
+    setSiteNewer(null)
   }, [])
+
+  const syncFromSite = useCallback(
+    (first = false) => {
+      const local = loadLocal()
+      let meta = loadMeta()
+      return fetchSite().then(
+        (site) => {
+          if (!local) return adopt(site)
+          // 예전 버전에서 넣어 둔 목록: 사이트와 다르면 안 올린 수정으로 본다
+          if (!meta) meta = { base: 0, dirty: !sameList(local, site) }
+          if (!meta.dirty || sameList(local, site)) {
+            // 방금 올렸는데 사이트 반영(1분쯤)이 아직이면 이 기기 목록을 잠시 쓴다
+            if (site.updatedAt >= meta.base) return adopt(site)
+            if (first) setDataRaw(local)
+            setPending(meta.base)
+            return
+          }
+          saveMeta(meta)
+          if (first) setDataRaw(local)
+          setDirty(true)
+          setSiteNewer(site.updatedAt > meta.base ? site : null)
+        },
+        () => {
+          // 인터넷이 안 되면 이 기기에 있는 목록으로
+          if (first) setDataRaw(local || FALLBACK)
+          if (meta?.dirty) setDirty(true)
+        },
+      )
+    },
+    [adopt],
+  )
+
+  useEffect(() => {
+    syncFromSite(true)
+  }, [syncFromSite])
+
+  // 다른 기기에서 올린 목록을 받도록: 앱으로 돌아올 때 처음 화면이면 다시 확인
+  const screenRef = useRef(screen)
+  screenRef.current = screen
+  useEffect(() => {
+    const onShow = () => {
+      if (document.visibilityState === 'visible' && screenRef.current === 'home') syncFromSite()
+    }
+    document.addEventListener('visibilitychange', onShow)
+    return () => document.removeEventListener('visibilitychange', onShow)
+  }, [syncFromSite])
 
   const setData = useCallback((fn) => {
     setDataRaw((d) => {
@@ -53,7 +106,23 @@ export default function App() {
       setSaved(saveLocal(next))
       return next
     })
+    saveMeta({ ...(loadMeta() || { base: 0 }), dirty: true })
+    setDirty(true)
   }, [])
+
+  // 사이트에 올리기 (GitHub에 songs.json 저장)
+  const publishNow = useCallback(
+    async (token, { force = false } = {}) => {
+      const next = await publish(data, token, { base: loadMeta()?.base || 0, force })
+      setDataRaw(next)
+      setSaved(saveLocal(next))
+      saveMeta({ base: next.updatedAt, dirty: false })
+      setDirty(false)
+      setSiteNewer(null)
+      return next
+    },
+    [data],
+  )
 
   useEffect(() => {
     try {
@@ -197,14 +266,18 @@ export default function App() {
         saved={saved}
         notify={notify}
         onHome={goHome}
-        onResetDefaults={async () => {
+        dirty={dirty}
+        pending={pending}
+        siteNewer={siteNewer}
+        onPublish={publishNow}
+        onLoadSite={async () => {
           try {
-            const next = await fetchDefaults()
-            setData(() => next)
-            notify('사이트 기본 목록으로 되돌렸어요')
-            return next
+            const site = await fetchSite()
+            adopt(site)
+            notify('사이트 목록을 불러왔어요')
+            return site
           } catch {
-            notify('기본 목록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.')
+            notify('사이트 목록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.')
             return null
           }
         }}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { loadYouTubeApi } from './youtube.js'
+import { reportEmbedOk } from './embed.js'
 
 // 유튜브 플레이어 하나를 hostRef 안에 만들고 정리까지 맡는다
 export function useYouTubePlayer(hostRef, { controls = 0 } = {}) {
@@ -37,7 +38,18 @@ export function useYouTubePlayer(hostRef, { controls = 0 } = {}) {
               playerRef.current = player
               setReady(true)
             },
-            onStateChange: (e) => !cancelled && setState(e.data),
+            onStateChange: (e) => {
+              if (cancelled) return
+              setState(e.data)
+              // 실제로 재생되면 "사이트 안에서 재생돼요"로 기록
+              if (e.data === 1) {
+                try {
+                  reportEmbedOk(player.getVideoData?.()?.video_id)
+                } catch {
+                  /* 무시 */
+                }
+              }
+            },
             onError: (e) => !cancelled && setError(e.data),
           },
         })

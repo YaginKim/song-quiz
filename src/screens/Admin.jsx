@@ -18,20 +18,89 @@ import {
   ScanSearch,
   LoaderCircle,
   Ban,
+  CloudUpload,
+  CloudCheck,
+  KeyRound,
 } from 'lucide-react'
-import { TopBar, ConfirmDialog, YouTubeLink } from '../components/ui.jsx'
+import { TopBar, ConfirmDialog, Modal, YouTubeLink } from '../components/ui.jsx'
+import { getToken, setToken, fetchSite, TOKEN_PAGE } from '../lib/sync.js'
 import { useYouTubePlayer } from '../lib/useYouTube.js'
 import { parseYouTube } from '../lib/youtube.js'
 import { checkEmbed, useEmbedStatus, getEmbedStatus } from '../lib/embed.js'
 import { formatTime, parseTime } from '../lib/time.js'
 import { emptySong, exportFile, sanitize, uid, playableSongs } from '../lib/storage.js'
 
-export default function Admin({ data, setData, saved, onHome, onResetDefaults, notify }) {
+export default function Admin({ data, setData, saved, dirty, pending, siteNewer, onHome, onPublish, onLoadSite, notify }) {
   const [selId, setSelId] = useState(data.categories[0]?.id ?? null)
   const [openSong, setOpenSong] = useState(null)
   const [confirm, setConfirm] = useState(null)
   const [preview, setPreview] = useState(null)
+  const [keyAsk, setKeyAsk] = useState(null) // null | { reason }
+  const [pub, setPub] = useState(null) // null | 'busy' | 'waiting' | 'live'
   const fileRef = useRef(null)
+  const waitRef = useRef(null)
+
+  useEffect(() => () => clearInterval(waitRef.current), [])
+
+  // 올린 뒤: 사이트에 새 목록이 나올 때까지 확인 (GitHub Pages 배포는 1분쯤 걸림)
+  const waitLive = (stamp) => {
+    clearInterval(waitRef.current)
+    setPub('waiting')
+    const until = Date.now() + 6 * 60 * 1000
+    waitRef.current = setInterval(async () => {
+      try {
+        const site = await fetchSite()
+        if (site.updatedAt >= stamp) {
+          clearInterval(waitRef.current)
+          setPub('live')
+          return
+        }
+      } catch {
+        /* 다음에 다시 */
+      }
+      if (Date.now() > until) {
+        clearInterval(waitRef.current)
+        setPub(null)
+      }
+    }, 10000)
+  }
+
+  // 새로고침해도 반영을 기다리던 중이면 이어서 확인
+  useEffect(() => {
+    if (pending) waitLive(pending)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pending])
+
+  const doPublish = async (token = getToken(), { force = false } = {}) => {
+    if (!token) {
+      setKeyAsk({ reason: null })
+      return
+    }
+    setPub('busy')
+    try {
+      const next = await onPublish(token, { force })
+      notify('사이트에 올렸어요. 1~2분 뒤 모든 기기에 나와요.')
+      waitLive(next.updatedAt)
+    } catch (e) {
+      setPub(null)
+      if (e.kind === 'token') {
+        setToken('')
+        setKeyAsk({ reason: '열쇠가 맞지 않거나 기간이 끝났어요. 새 열쇠를 넣어 주세요.' })
+      } else if (e.kind === 'permission') {
+        setKeyAsk({
+          reason: '이 열쇠로는 song-quiz를 고칠 수 없어요. 열쇠를 만들 때 song-quiz 저장소와 Contents: Read and write를 골랐는지 확인해 주세요.',
+        })
+      } else if (e.kind === 'conflict') {
+        setConfirm({
+          title: '다른 기기에서 올린 목록이 있어요',
+          body: '이 기기에서 고치는 사이 다른 기기가 더 새 목록을 사이트에 올렸어요. 이 기기 목록으로 덮어쓰면 그 목록은 사라져요.',
+          confirmLabel: '이 기기 목록으로 덮어쓰기',
+          danger: true,
+          onConfirm: () => doPublish(token, { force: true }),
+        })
+      } else notify('올리지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.')
+    }
+  }
 
   const cats = data.categories
   const sel = cats.find((c) => c.id === selId) || cats[0] || null
@@ -87,9 +156,9 @@ export default function Admin({ data, setData, saved, onHome, onResetDefaults, n
       <TopBar
         onHome={onHome}
         right={
-          <span className={`save-state ${saved ? '' : 'is-bad'}`} role="status">
-            {saved ? <Save size={18} aria-hidden="true" /> : <CircleAlert size={18} aria-hidden="true" />}
-            {saved ? '이 기기에 자동 저장됨' : '저장하지 못했어요'}
+          <span className={`save-state ${!saved || dirty ? 'is-bad' : ''}`} role="status">
+            {!saved ? <CircleAlert size={18} aria-hidden="true" /> : dirty ? <Save size={18} aria-hidden="true" /> : <CloudCheck size={18} aria-hidden="true" />}
+            {!saved ? '저장하지 못했어요' : dirty ? '이 기기에만 저장됨 · 아직 안 올림' : pub === 'waiting' ? '올림 · 사이트에 반영 중' : '모든 기기와 같은 목록'}
           </span>
         }
       >
@@ -97,36 +166,77 @@ export default function Admin({ data, setData, saved, onHome, onResetDefaults, n
       </TopBar>
 
       <div className="admin-tools">
-        <button type="button" className="btn btn-secondary btn-sm" onClick={() => exportFile(data)}>
-          <Download size={18} aria-hidden="true" />
-          백업 파일 내보내기
-        </button>
-        <button type="button" className="btn btn-secondary btn-sm" onClick={() => fileRef.current?.click()}>
-          <Upload size={18} aria-hidden="true" />
-          백업 파일 가져오기
-        </button>
-        <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={onImport} />
         <button
           type="button"
-          className="btn btn-ghost btn-sm"
-          onClick={() =>
-            setConfirm({
-              title: '사이트 기본 목록으로 되돌릴까요?',
-              body: '이 기기에서 고친 분류와 노래가 모두 사라지고 사이트 기본 목록(songs.json)으로 바뀌어요. 먼저 백업 파일을 내보내 두면 안전해요.',
-              confirmLabel: '되돌리기',
-              danger: true,
-              onConfirm: async () => {
-                const next = await onResetDefaults()
-                if (next) setSelId(next.categories[0]?.id ?? null)
-              },
-            })
-          }
+          className={`btn btn-sm ${dirty ? 'btn-primary' : 'btn-secondary'}`}
+          onClick={() => doPublish()}
+          disabled={pub === 'busy'}
         >
-          <RotateCcw size={18} aria-hidden="true" />
-          사이트 기본 목록으로 되돌리기
+          {pub === 'busy' ? <LoaderCircle size={18} className="spin" aria-hidden="true" /> : <CloudUpload size={18} aria-hidden="true" />}
+          {pub === 'busy' ? '올리는 중…' : '사이트에 올리기'}
         </button>
-        <p className="admin-tip">내보낸 songs.json을 저장소의 public/songs.json에 넣으면 어느 기기에서든 같은 목록이 나와요.</p>
+        <p className={`admin-tip ${pub === 'live' ? 'text-ok' : ''}`} role="status">
+          {pub === 'waiting'
+            ? '올렸어요. 사이트에 반영되는 중이에요(1~2분)…'
+            : pub === 'live'
+              ? '반영됐어요. 이제 어느 기기에서 열어도 이 목록이 나와요.'
+              : dirty
+                ? '고친 내용은 [사이트에 올리기]를 눌러야 다른 기기에도 나와요.'
+                : '노래를 고친 뒤 [사이트에 올리기]를 누르면 모든 기기에 같은 목록이 나와요.'}
+        </p>
+        <div className="admin-tools-more">
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => exportFile(data)}>
+            <Download size={18} aria-hidden="true" />
+            백업 내보내기
+          </button>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => fileRef.current?.click()}>
+            <Upload size={18} aria-hidden="true" />
+            백업 가져오기
+          </button>
+          <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={onImport} />
+          {dirty && (
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() =>
+                setConfirm({
+                  title: '사이트 목록으로 되돌릴까요?',
+                  body: '이 기기에서 고치고 아직 올리지 않은 내용이 사라지고, 사이트에 올라가 있는 목록으로 바뀌어요.',
+                  confirmLabel: '되돌리기',
+                  danger: true,
+                  onConfirm: async () => {
+                    const next = await onLoadSite()
+                    if (next) setSelId(next.categories[0]?.id ?? null)
+                  },
+                })
+              }
+            >
+              <RotateCcw size={18} aria-hidden="true" />
+              고친 것 버리기
+            </button>
+          )}
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => setKeyAsk({ reason: null, change: true })}>
+            <KeyRound size={18} aria-hidden="true" />
+            올리기 열쇠
+          </button>
+        </div>
       </div>
+      {siteNewer && (
+        <div className="admin-banner" role="alert">
+          <CircleAlert size={20} aria-hidden="true" />
+          <p>다른 기기에서 더 새 목록을 사이트에 올렸어요. 이 기기에서 고친 내용과 달라요.</p>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={async () => {
+              const next = await onLoadSite()
+              if (next) setSelId(next.categories[0]?.id ?? null)
+            }}
+          >
+            사이트 목록 불러오기
+          </button>
+        </div>
+      )}
 
       <div className="admin-body">
         <nav className="cat-list" aria-label="분류 목록">
@@ -231,11 +341,24 @@ export default function Admin({ data, setData, saved, onHome, onResetDefaults, n
 
       {preview && <PreviewPlayer preview={preview} onClose={() => setPreview(null)} />}
 
+      <KeyDialog
+        ask={keyAsk}
+        onClose={() => setKeyAsk(null)}
+        onSave={(token) => {
+          setToken(token)
+          const change = keyAsk?.change
+          setKeyAsk(null)
+          if (change && !dirty) notify('열쇠를 저장했어요')
+          else doPublish(token)
+        }}
+      />
+
       <ConfirmDialog
         open={!!confirm}
         title={confirm?.title}
         body={confirm?.body}
         confirmLabel={confirm?.confirmLabel}
+        cancelLabel={confirm?.cancelLabel}
         danger={confirm?.danger}
         onCancel={() => setConfirm(null)}
         onConfirm={() => {
@@ -244,6 +367,72 @@ export default function Admin({ data, setData, saved, onHome, onResetDefaults, n
         }}
       />
     </main>
+  )
+}
+
+// 처음 한 번만: GitHub에 저장할 수 있는 열쇠(토큰) 넣기
+function KeyDialog({ ask, onClose, onSave }) {
+  const [value, setValue] = useState('')
+  const has = !!getToken()
+  const ok = /^(github_pat_|ghp_)\w{20,}$/.test(value.trim())
+  return (
+    <Modal open={!!ask} onClose={onClose} label="올리기 열쇠" className="key-dialog">
+      <div className="modal-head">
+        <h2 className="modal-title">올리기 열쇠 넣기</h2>
+        <button type="button" className="btn-mini" onClick={onClose} aria-label="닫기">
+          <X size={20} aria-hidden="true" />
+        </button>
+      </div>
+      {ask?.reason && <p className="key-reason">{ask.reason}</p>}
+      <p className="modal-body">
+        사이트에 올리려면 GitHub 열쇠가 필요해요. <b>노래를 고치는 기기에서 한 번만</b> 넣으면 되고, 게임만 하는 기기에는 필요 없어요.
+      </p>
+      <ol className="key-steps">
+        <li>
+          YaginKim 계정으로 로그인한 채로{' '}
+          <a href={TOKEN_PAGE} target="_blank" rel="noopener noreferrer">
+            열쇠 만들기 페이지
+          </a>
+          를 열어요.
+        </li>
+        <li>Expiration은 가장 길게 골라요.</li>
+        <li>
+          Repository access에서 <b>Only select repositories → song-quiz</b>를 골라요.
+        </li>
+        <li>
+          Permissions → Repository permissions → <b>Contents: Read and write</b>로 바꿔요.
+        </li>
+        <li>
+          [Generate token]을 누르고 나온 <b>github_pat_…</b> 글자를 복사해 아래에 붙여 넣어요.
+        </li>
+      </ol>
+      <form
+        className="key-form"
+        onSubmit={(e) => {
+          e.preventDefault()
+          if (ok) {
+            onSave(value.trim())
+            setValue('')
+          }
+        }}
+      >
+        <input
+          className="field"
+          type="password"
+          autoComplete="off"
+          spellCheck={false}
+          placeholder={has ? '이미 넣어 둔 열쇠가 있어요 (바꾸려면 새로 붙여 넣기)' : 'github_pat_…'}
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          aria-label="GitHub 열쇠"
+          data-autofocus
+        />
+        <button type="submit" className="btn btn-primary" disabled={!ok}>
+          저장하고 올리기
+        </button>
+      </form>
+      <p className="muted small">열쇠는 이 기기에만 저장되고 다른 곳으로 보내지 않아요(GitHub에 저장할 때만 써요).</p>
+    </Modal>
   )
 }
 
@@ -464,7 +653,7 @@ const EMBED_TEXT = {
   checking: '사이트 안에서 재생되는지 확인하는 중…',
   ok: '사이트 안에서 재생돼요.',
   missing: '영상을 찾을 수 없어요. 링크를 확인해 주세요.',
-  unknown: '재생되는지 확인하지 못했어요. 인터넷 연결을 확인하고 다시 확인해 주세요.',
+  unknown: '자동으로 확인하지 못했어요. [미리 듣기]로 한 번 틀어 보면 바로 확인돼요.',
 }
 
 function EmbedNote({ kind, id }) {
@@ -580,7 +769,7 @@ function CheckAll({ songs }) {
             : [
                 summary.quizBlocked && `맞출 노래 ${summary.quizBlocked}곡은 꼭 다른 영상으로 바꿔 주세요`,
                 summary.singBlocked && `부를 노래 ${summary.singBlocked}곡은 유튜브 앱으로 열려요`,
-                summary.unknown && `${summary.unknown}개는 확인하지 못했어요`,
+                summary.unknown && `${summary.unknown}개는 자동 확인이 안 됐어요([미리 듣기]로 틀어 보면 확인돼요)`,
               ]
                 .filter(Boolean)
                 .join(' · ')}
