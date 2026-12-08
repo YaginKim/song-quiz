@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import {
   Play,
   RotateCcw,
@@ -8,6 +9,7 @@ import {
   Trophy,
   Pointer,
   ChevronLeft,
+  ChevronRight,
   Check,
   X,
   Mic,
@@ -46,6 +48,9 @@ export default function Quiz({ onHome, category, song, index, total, players, ro
   const [who, setWho] = useState(null)
   const [artist, setArtist] = useState('')
   const [title, setTitle] = useState('')
+  const [part, setPart] = useState('artist') // 정답 쓰기: 가수 먼저, 그다음 노래 제목
+  const titleRef = useRef(null)
+  const artistRef = useRef(null)
   const [result, setResult] = useState(null)
 
   // 문제가 바뀌면 처음 상태로, 영상은 미리 준비
@@ -152,6 +157,12 @@ export default function Quiz({ onHome, category, song, index, total, players, ro
     if (active) stopAt()
     setResult(null)
     setStep('who')
+  }
+
+  // 아이패드에서 키보드가 닫히지 않도록 누른 순간 바로 다음 칸에 커서를 둔다
+  const goPart = (next) => {
+    flushSync(() => setPart(next))
+    ;(next === 'title' ? titleRef : artistRef).current?.focus({ preventScroll: true })
   }
 
   const submit = () => {
@@ -283,6 +294,7 @@ export default function Quiz({ onHome, category, song, index, total, players, ro
               className="btn who-btn"
               onClick={() => {
                 setWho(p.id)
+                setPart('artist')
                 setStep('type')
               }}
             >
@@ -319,30 +331,80 @@ export default function Quiz({ onHome, category, song, index, total, players, ro
         <form
           onSubmit={(e) => {
             e.preventDefault()
-            submit()
+            if (part === 'artist') {
+              if (artist.trim()) goPart('title')
+            } else if (title.trim()) submit()
           }}
         >
           <h2 className="modal-title">
             <span className="accent">{winner?.name}</span>의 정답
           </h2>
-          <div className="answer-fields">
-            <label className="field-label">
-              가수
-              <input className="field field-lg" value={artist} onChange={(e) => setArtist(e.target.value)} autoComplete="off" data-autofocus />
+          <ol className="answer-steps" aria-label="순서">
+            <li className={part === 'artist' ? 'is-on' : 'is-done'}>1 가수</li>
+            <li className={part === 'title' ? 'is-on' : ''}>2 노래 제목</li>
+          </ol>
+          {part === 'artist' ? (
+            <label className="field-label answer-one">
+              가수는 누구일까요?
+              <input
+                ref={artistRef}
+                className="field field-lg"
+                value={artist}
+                onChange={(e) => setArtist(e.target.value)}
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                enterKeyHint="next"
+                data-autofocus
+              />
             </label>
-            <label className="field-label">
-              노래 제목
-              <input className="field field-lg" value={title} onChange={(e) => setTitle(e.target.value)} autoComplete="off" />
-            </label>
-          </div>
+          ) : (
+            <>
+              <p className="answer-prev">
+                가수 <b>{artist}</b>
+                <button type="button" className="btn-link" onClick={() => goPart('artist')}>
+                  고치기
+                </button>
+              </p>
+              <label className="field-label answer-one">
+                노래 제목은?
+                <input
+                  ref={titleRef}
+                  className="field field-lg"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  autoComplete="off"
+                  autoCorrect="off"
+                  autoCapitalize="off"
+                  spellCheck={false}
+                  enterKeyHint="done"
+                />
+              </label>
+            </>
+          )}
           <div className="modal-actions">
-            <button type="button" className="btn btn-secondary" onClick={() => setStep('who')}>
-              <ChevronLeft size={20} aria-hidden="true" />
-              이름 다시 고르기
-            </button>
-            <button type="submit" className="btn btn-primary btn-lg" disabled={!artist.trim() && !title.trim()}>
-              확인
-            </button>
+            {part === 'artist' ? (
+              <button type="button" className="btn btn-secondary" onClick={() => setStep('who')}>
+                <ChevronLeft size={20} aria-hidden="true" />
+                이름 다시 고르기
+              </button>
+            ) : (
+              <button type="button" className="btn btn-secondary" onClick={() => goPart('artist')}>
+                <ChevronLeft size={20} aria-hidden="true" />
+                가수로 돌아가기
+              </button>
+            )}
+            {part === 'artist' ? (
+              <button type="submit" className="btn btn-primary btn-lg" disabled={!artist.trim()}>
+                다음
+                <ChevronRight size={20} aria-hidden="true" />
+              </button>
+            ) : (
+              <button type="submit" className="btn btn-primary btn-lg" disabled={!title.trim()}>
+                제출
+              </button>
+            )}
           </div>
         </form>
       </Modal>

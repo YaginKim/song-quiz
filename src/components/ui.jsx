@@ -33,8 +33,13 @@ export function YouTubeLink({ id, t, className = '', label = '유튜브에서 �
 
 export function Modal({ open, onClose, label, children, className = '', dismissable = true }) {
   const ref = useRef(null)
+  // onClose는 화면이 다시 그려질 때마다 새 함수가 되므로 ref로 들고 있는다.
+  // (의존값에 넣으면 글자를 칠 때마다 첫 칸으로 커서가 돌아가는 문제가 생김)
+  const closeRef = useRef(onClose)
+  closeRef.current = onClose
   useEffect(() => {
     if (!open) return
+    const onClose = () => closeRef.current?.()
     const prev = document.activeElement
     const el = ref.current
     const first = el?.querySelector('[data-autofocus]') || el?.querySelector('button, input, a[href]')
@@ -60,7 +65,7 @@ export function Modal({ open, onClose, label, children, className = '', dismissa
       document.removeEventListener('keydown', onKey)
       prev?.focus?.({ preventScroll: true })
     }
-  }, [open, onClose, dismissable])
+  }, [open, dismissable])
   if (!open) return null
   return (
     <div className="modal-backdrop" onPointerDown={(e) => dismissable && e.target === e.currentTarget && onClose?.()}>
