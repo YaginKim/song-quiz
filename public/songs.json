@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "categories": [
+    { "id": "c1", "name": "탑골공원", "questionCount": 10, "songs": [] },
+    { "id": "c2", "name": "노래방 순위", "questionCount": 10, "songs": [] },
+    { "id": "c3", "name": "K-POP", "questionCount": 10, "songs": [] }
+  ]
+}
