@@ -880,6 +880,21 @@ a {
 .cat-btn:not(:disabled) .cat-meta {
   color: var(--primary);
 }
+.cat-hint {
+  margin-top: clamp(12px, 2.4vh, 24px);
+  padding: 16px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: grid;
+  gap: 6px;
+  font-size: 17px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.cat-hint b {
+  color: var(--primary);
+}
 .cat-played {
   position: absolute;
   top: 14px;
