@@ -345,8 +345,9 @@ export default function Quiz({ onHome, category, song, index, total, players, ro
           </ol>
           {part === 'artist' ? (
             <label className="field-label answer-one">
-              가수는 누구일까요?
+              <span className="answer-q">가수는 누구일까요?</span>
               <input
+                placeholder="가수"
                 ref={artistRef}
                 className="field field-lg"
                 value={artist}
@@ -368,8 +369,9 @@ export default function Quiz({ onHome, category, song, index, total, players, ro
                 </button>
               </p>
               <label className="field-label answer-one">
-                노래 제목은?
+                <span className="answer-q">노래 제목은?</span>
                 <input
+                  placeholder="노래 제목"
                   ref={titleRef}
                   className="field field-lg"
                   value={title}

@@ -2417,3 +2417,53 @@ a {
     transform: none;
   }
 }
+
+/* 폰 가로(키 낮은 화면): 정답 쓰기 팝업을 위쪽에 붙이고 줄여서 키보드가 올라와도 칸과 버튼이 보이게 */
+@media (max-height: 480px) {
+  .modal-backdrop:has(.modal-answer) {
+    place-items: start center;
+    padding: 6px 12px;
+  }
+  .modal-answer {
+    max-height: calc(100dvh - 12px);
+    padding: 12px 18px;
+  }
+  .modal-answer .modal-title {
+    font-size: 22px;
+  }
+  .modal-answer .answer-steps {
+    display: none;
+  }
+  .modal-answer .answer-prev {
+    margin-top: 2px;
+  }
+  .modal-answer .answer-prev b {
+    font-size: 17px;
+  }
+  .modal-answer .btn-link {
+    min-height: 40px;
+  }
+  .modal-answer .answer-one {
+    margin-top: 6px;
+    gap: 4px;
+  }
+  .modal-answer .field-lg {
+    min-height: 48px;
+  }
+  .modal-answer .modal-actions {
+    margin-top: 10px;
+  }
+  .modal-answer .modal-actions .btn {
+    min-height: 48px;
+  }
+}
+
+/* 키보드가 올라와 보이는 높이가 아주 낮을 때: 질문 글자는 숨기고 칸 안 안내 글자로 */
+@media (max-height: 300px) {
+  .modal-answer .answer-q {
+    display: none;
+  }
+  .modal-answer .btn-link {
+    min-height: 32px;
+  }
+}
