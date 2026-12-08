@@ -21,6 +21,7 @@ import {
   CloudUpload,
   CloudCheck,
   KeyRound,
+  CircleHelp,
 } from 'lucide-react'
 import { TopBar, ConfirmDialog, Modal, YouTubeLink } from '../components/ui.jsx'
 import { getToken, setToken, fetchSite, TOKEN_PAGE } from '../lib/sync.js'
@@ -36,6 +37,7 @@ export default function Admin({ data, setData, saved, dirty, pending, siteNewer,
   const [confirm, setConfirm] = useState(null)
   const [preview, setPreview] = useState(null)
   const [keyAsk, setKeyAsk] = useState(null) // null | { reason }
+  const [adHelp, setAdHelp] = useState(false)
   const [pub, setPub] = useState(null) // null | 'busy' | 'waiting' | 'live'
   const fileRef = useRef(null)
   const waitRef = useRef(null)
@@ -215,6 +217,10 @@ export default function Admin({ data, setData, saved, dirty, pending, siteNewer,
               고친 것 버리기
             </button>
           )}
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => setAdHelp(true)}>
+            <CircleHelp size={18} aria-hidden="true" />
+            광고 없이 틀기
+          </button>
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => setKeyAsk({ reason: null, change: true })}>
             <KeyRound size={18} aria-hidden="true" />
             올리기 열쇠
@@ -341,6 +347,8 @@ export default function Admin({ data, setData, saved, dirty, pending, siteNewer,
 
       {preview && <PreviewPlayer preview={preview} onClose={() => setPreview(null)} />}
 
+      <AdHelp open={adHelp} onClose={() => setAdHelp(false)} />
+
       <KeyDialog
         ask={keyAsk}
         onClose={() => setKeyAsk(null)}
@@ -367,6 +375,46 @@ export default function Admin({ data, setData, saved, dirty, pending, siteNewer,
         }}
       />
     </main>
+  )
+}
+
+// 유튜브 프리미엄 계정으로 광고 없이 틀기 (기기마다 한 번)
+function AdHelp({ open, onClose }) {
+  return (
+    <Modal open={open} onClose={onClose} label="광고 없이 틀기" className="key-dialog">
+      <div className="modal-head">
+        <h2 className="modal-title">광고 없이 틀기</h2>
+        <button type="button" className="btn-mini" onClick={onClose} aria-label="닫기">
+          <X size={20} aria-hidden="true" />
+        </button>
+      </div>
+      <p className="modal-body">
+        사이트 안의 유튜브는 <b>그 브라우저에 로그인된 유튜브 계정</b>으로 재생돼요. 프리미엄 계정으로 로그인해 두면 광고가 안 나와요.
+        게임할 기기마다 한 번씩 해 주세요.
+      </p>
+      <ol className="key-steps">
+        <li>
+          이 사이트를 여는 브라우저(아이패드는 Safari)에서{' '}
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
+            youtube.com
+          </a>
+          에 들어가 <b>프리미엄 계정으로 로그인</b>해요. (유튜브 앱 말고 브라우저에서)
+        </li>
+        <li>
+          <b>아이패드·아이폰:</b> 설정 → 앱 → Safari → <b>‘사이트 간 추적 방지’ 끄기</b>
+          <br />
+          <span className="muted">(예전 버전은 설정 → Safari)</span>
+        </li>
+        <li>
+          <b>크롬(PC·안드로이드):</b> 설정 → 개인 정보 보호 및 보안 → 서드 파티 쿠키 → <b>youtube.com을 허용</b>에 추가
+        </li>
+        <li>이 사이트를 새로 고친 뒤 [듣기]를 눌러 확인해요.</li>
+      </ol>
+      <p className="muted small">
+        Safari가 다른 사이트 안에서는 유튜브 로그인을 막아 두기 때문에 2번이 꼭 필요해요. 유튜브 앱으로 열리는 부를 노래는 앱에 로그인된
+        계정을 써요. 가수가 영상 안에 직접 넣은 홍보는 프리미엄이어도 나와요.
+      </p>
+    </Modal>
   )
 }
 
