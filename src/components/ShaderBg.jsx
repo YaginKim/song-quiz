@@ -37,7 +37,7 @@ export default function ShaderBg() {
         cDistance={3.6}
         cameraZoom={1}
         lightType="3d"
-        brightness={0.55}
+        brightness={0.9}
         reflection={0.1}
         grain="off"
         enableTransition={false}

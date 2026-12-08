@@ -60,6 +60,8 @@ body {
   overflow: hidden;
   overscroll-behavior: none;
   touch-action: manipulation;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 ::selection {
@@ -485,6 +487,13 @@ a {
   inset: 0;
   opacity: 0.85;
   animation: fade-in-85 1200ms ease both;
+  /* 남색 바탕이 넓게 보이도록 셰이더는 두 모서리에서만 번지게 */
+  -webkit-mask-image:
+    radial-gradient(65% 80% at 8% 92%, #000 20%, transparent 72%),
+    radial-gradient(60% 75% at 94% 12%, #000 18%, transparent 72%);
+  mask-image:
+    radial-gradient(65% 80% at 8% 92%, #000 20%, transparent 72%),
+    radial-gradient(60% 75% at 94% 12%, #000 18%, transparent 72%);
 }
 
 .home-bg-scrim {
@@ -544,7 +553,7 @@ a {
 }
 
 .home-actions .btn-secondary {
-  background: rgba(15, 27, 45, 0.72);
+  background: var(--surface);
   border-color: rgba(255, 244, 224, 0.28);
 }
 
@@ -932,8 +941,8 @@ a {
   justify-content: center;
   gap: clamp(10px, 3vh, 24px);
   background:
-    radial-gradient(80% 90% at 50% 110%, rgba(255, 122, 61, 0.22), transparent 70%),
-    radial-gradient(60% 60% at 50% -10%, rgba(232, 71, 95, 0.14), transparent 70%),
+    radial-gradient(70% 80% at 50% 115%, var(--surface-3), transparent 70%),
+    radial-gradient(60% 60% at 50% -10%, var(--surface-2), transparent 70%),
     var(--surface);
 }
 .cover-solid {
@@ -1203,7 +1212,7 @@ a {
   border-radius: 50%;
   border: clamp(8px, 1.6vh, 14px) solid var(--mint);
   color: var(--mint);
-  background: radial-gradient(circle, rgba(53, 214, 180, 0.1), rgba(15, 27, 45, 0.96) 70%);
+  background: radial-gradient(circle, #132e3b, #0f1b2d 70%);
   transform: rotate(-12deg);
   animation: stamp 520ms both;
 }

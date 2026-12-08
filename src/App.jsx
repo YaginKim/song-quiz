@@ -69,7 +69,12 @@ export default function App() {
   }
 
   const nextQuestion = () => {
-    if (game.index + 1 >= game.queue.length) setScreen('results')
+    if (game.index + 1 >= game.queue.length) {
+      // 결과 화면의 1등 문구를 알림이 가리지 않게
+      clearTimeout(toastTimer.current)
+      setToast(null)
+      setScreen('results')
+    }
     else {
       setGame((g) => ({ ...g, index: g.index + 1 }))
       setScreen('quiz')
@@ -86,7 +91,8 @@ export default function App() {
       return [...rs.slice(0, -1), { ...last, scores }]
     })
     const name = (id) => players.find((p) => p.id === id)?.name
-    notify([`+2 ${name(winnerId)}`, ...friendIds.map((f) => `+1 ${name(f)}`)].join(', '))
+    // 결과 화면으로 갈 때는 알림이 1등 문구를 가리지 않게 생략(점수는 순위표에 바로 보임)
+    if (game.index + 1 < game.queue.length) notify([`+2 ${name(winnerId)}`, ...friendIds.map((f) => `+1 ${name(f)}`)].join(', '))
     nextQuestion()
   }
 

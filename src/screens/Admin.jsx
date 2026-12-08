@@ -299,8 +299,8 @@ function SongItem({ song, open, onToggle, onChange, onPreview, onDelete }) {
               <input className="field" value={song.title} onChange={(e) => set({ title: e.target.value })} />
             </label>
             <label className="field-label grow">
-              다른 정답 <span className="muted">(선택, 쉼표로 여러 개)</span>
-              <input className="field" value={song.aliases} placeholder="예: 방탄소년단, BTS" onChange={(e) => set({ aliases: e.target.value })} />
+              다른 정답 (선택)
+              <input className="field" value={song.aliases} placeholder="쉼표로 여러 개: 방탄소년단, BTS" onChange={(e) => set({ aliases: e.target.value })} />
             </label>
           </div>
 
