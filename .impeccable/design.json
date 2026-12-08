@@ -1,0 +1,523 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T11:27:50+00:00",
+  "title": "Design System: 이멤버 리멤버 노래맞추기🎵",
+  "extensions": {
+    "colorMeta": {
+      "stage-navy": {
+        "role": "neutral",
+        "displayName": "Stage Navy",
+        "canonical": "#0f1b2d",
+        "tonalRamp": [
+          "#192433",
+          "#273b58",
+          "#335280",
+          "#3e6cb2",
+          "#6b90c7",
+          "#9bb2d4",
+          "#c8d3e4",
+          "#eef1f6"
+        ]
+      },
+      "panel-navy": {
+        "role": "neutral",
+        "displayName": "Panel Navy",
+        "canonical": "#182841",
+        "tonalRamp": [
+          "#1a2432",
+          "#293b57",
+          "#36517d",
+          "#426cae",
+          "#6e90c4",
+          "#9db2d2",
+          "#c9d3e3",
+          "#eff1f6"
+        ]
+      },
+      "raised-navy": {
+        "role": "neutral",
+        "displayName": "Raised Navy",
+        "canonical": "#213456",
+        "tonalRamp": [
+          "#1b2332",
+          "#2a3a56",
+          "#37507c",
+          "#4469ac",
+          "#708dc2",
+          "#9eb0d1",
+          "#cad3e3",
+          "#eff1f6"
+        ]
+      },
+      "lit-navy": {
+        "role": "neutral",
+        "displayName": "Lit Navy",
+        "canonical": "#2a4068",
+        "tonalRamp": [
+          "#1b2331",
+          "#2b3a55",
+          "#38507a",
+          "#4669a9",
+          "#728ec0",
+          "#9fb1d0",
+          "#cad3e2",
+          "#eff1f5"
+        ]
+      },
+      "well-ink": {
+        "role": "neutral",
+        "displayName": "Well Ink",
+        "canonical": "#0a1322",
+        "tonalRamp": [
+          "#182335",
+          "#25395b",
+          "#2f4f83",
+          "#3868b7",
+          "#668ccc",
+          "#98b0d7",
+          "#c7d2e6",
+          "#eef1f6"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(201, 211, 227, 0.16)",
+        "tonalRamp": [
+          "#1e242f",
+          "#303c4f",
+          "#415472",
+          "#536f9d",
+          "#7c92b6",
+          "#a5b3ca",
+          "#cdd4df",
+          "#f0f2f5"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "rgba(201, 211, 227, 0.32)",
+        "tonalRamp": [
+          "#1e242f",
+          "#303c4f",
+          "#415472",
+          "#536f9d",
+          "#7c92b6",
+          "#a5b3ca",
+          "#cdd4df",
+          "#f0f2f5"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "#fff4e0",
+        "tonalRamp": [
+          "#402e0c",
+          "#714e0e",
+          "#a6700c",
+          "#ec9a03",
+          "#f6b43c",
+          "#f1c87e",
+          "#f3deba",
+          "#faf4eb"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#c9d3e3",
+        "tonalRamp": [
+          "#1e242f",
+          "#303c4f",
+          "#415472",
+          "#536f9d",
+          "#7c92b6",
+          "#a5b3ca",
+          "#cdd4df",
+          "#f0f2f5"
+        ]
+      },
+      "stage-orange": {
+        "role": "primary",
+        "displayName": "Stage Orange",
+        "canonical": "#ff7a3d",
+        "tonalRamp": [
+          "#401d0c",
+          "#712d0e",
+          "#a63d0c",
+          "#ec4d03",
+          "#f6773c",
+          "#f1a27e",
+          "#f3ccba",
+          "#faefeb"
+        ]
+      },
+      "stage-orange-hi": {
+        "role": "primary",
+        "displayName": "Stage Orange Hi",
+        "canonical": "#ff8f5c",
+        "tonalRamp": [
+          "#401c0c",
+          "#712d0e",
+          "#a63c0c",
+          "#ec4c03",
+          "#f6763c",
+          "#f1a27e",
+          "#f3ccba",
+          "#faefeb"
+        ]
+      },
+      "on-bright": {
+        "role": "neutral",
+        "displayName": "On-Bright",
+        "canonical": "#1a0e05",
+        "tonalRamp": [
+          "#382415",
+          "#613b1e",
+          "#8e5225",
+          "#c76d29",
+          "#d8905a",
+          "#deb291",
+          "#e9d3c3",
+          "#f7f2ed"
+        ]
+      },
+      "answer-mint": {
+        "role": "secondary",
+        "displayName": "Answer Mint",
+        "canonical": "#35d6b4",
+        "tonalRamp": [
+          "#153830",
+          "#1f6053",
+          "#268c77",
+          "#2bc5a4",
+          "#5cd6bd",
+          "#92dece",
+          "#c3e9e1",
+          "#edf7f5"
+        ]
+      },
+      "score-yellow": {
+        "role": "secondary",
+        "displayName": "Score Yellow",
+        "canonical": "#ffd23f",
+        "tonalRamp": [
+          "#40340c",
+          "#715a0e",
+          "#a6820c",
+          "#ecb603",
+          "#f6ca3c",
+          "#f1d67e",
+          "#f3e5ba",
+          "#faf6eb"
+        ]
+      },
+      "warning-red": {
+        "role": "tertiary",
+        "displayName": "Warning Red",
+        "canonical": "#ff5c6c",
+        "tonalRamp": [
+          "#400c11",
+          "#710e18",
+          "#a60c1b",
+          "#ec031a",
+          "#f63c4e",
+          "#f17e8a",
+          "#f3babf",
+          "#faebec"
+        ]
+      },
+      "spotlight-coral": {
+        "role": "tertiary",
+        "displayName": "Spotlight Coral",
+        "canonical": "#e8475f",
+        "tonalRamp": [
+          "#3b1218",
+          "#661925",
+          "#951d2f",
+          "#d31d38",
+          "#e15166",
+          "#e48b98",
+          "#ecc0c7",
+          "#f8ecee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home title only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Tutorial titles, category names, stamp name, winner line, reveal title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Topbar captions, modal titles, cover labels."
+      },
+      "score": {
+        "displayName": "Score",
+        "purpose": "Ranks and scores on boards, tabular numerals."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default reading text and modal body."
+      },
+      "body-large": {
+        "displayName": "Body Large",
+        "purpose": "Tutorial instructions read from across the room."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "All button labels."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Chips, slice labels, field labels, hints; 14px floor for player-facing text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "glow-orange",
+        "value": "0 8px 20px -10px rgba(255, 122, 61, 0.7)",
+        "purpose": "Under the primary button only."
+      },
+      {
+        "name": "glow-yellow",
+        "value": "0 8px 20px -10px rgba(255, 210, 63, 0.6)",
+        "purpose": "Under the yellow button only."
+      },
+      {
+        "name": "float",
+        "value": "0 24px 64px -20px rgba(0, 0, 0, 0.7)",
+        "purpose": "Modals."
+      },
+      {
+        "name": "float-preview",
+        "value": "0 20px 48px -16px rgba(0, 0, 0, 0.6)",
+        "purpose": "Admin preview player."
+      },
+      {
+        "name": "float-toast",
+        "value": "0 14px 32px -12px rgba(0, 0, 0, 0.6)",
+        "purpose": "Toasts."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 3px solid #ffd23f; outline-offset: 3px",
+        "purpose": "Global keyboard focus."
+      },
+      {
+        "name": "scrim",
+        "value": "rgba(8, 14, 26, 0.78)",
+        "purpose": "Modal backdrop; 0.84 behind the stamp."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Default settle for presses, entrances, stamp settle."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "Declared for on-screen movement."
+      },
+      {
+        "name": "stamp-drop",
+        "value": "cubic-bezier(0.55, 0, 1, 0.45)",
+        "purpose": "Accelerating fall of the stamp before it presses."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.97) over 160ms",
+        "purpose": "Button press feedback."
+      },
+      {
+        "name": "pop-in",
+        "value": "250ms scale(0.95) to 1 with fade",
+        "purpose": "Modals, preview, tap hint."
+      },
+      {
+        "name": "rise",
+        "value": "translateY(12px) to 0 with fade, 320–700ms",
+        "purpose": "Home title and actions, stamp info, winner line."
+      },
+      {
+        "name": "stamp",
+        "value": "520ms: scale 1.7 to 0.92 to 1, rotate -4deg to -12deg; ink ring 600ms at 230ms",
+        "purpose": "The 정답! signature moment."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation 1ms; overlays and stamp fade 200ms",
+        "purpose": "prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "short",
+        "value": "max-height: 560px"
+      },
+      {
+        "name": "narrow",
+        "value": "max-width: 900px"
+      },
+      {
+        "name": "stack",
+        "value": "max-width: 720px"
+      },
+      {
+        "name": "portrait-phone",
+        "value": "orientation: portrait and max-width: 760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single next action on a screen; always the rightmost in the action row.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg><span>정답확인</span></button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;height:52px;padding:0 20px;border:1px solid transparent;border-radius:14px;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;font-size:18px;font-weight:700;line-height:1.1;white-space:nowrap;cursor:pointer;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 160ms ease,border-color 160ms ease,color 160ms ease;background:#ff7a3d;color:#1a0e05;box-shadow:0 8px 20px -10px rgba(255,122,61,0.7);} .ds-btn-primary:hover{background:#ff8f5c;} .ds-btn-primary:active{transform:scale(0.97);} .ds-btn-primary:focus-visible{outline:3px solid #ffd23f;outline-offset:3px;}"
+    },
+    {
+      "name": "Primary Button XL",
+      "kind": "button",
+      "refersTo": "button-primary-xl",
+      "description": "Home's start action.",
+      "html": "<button class=\"ds-btn-xl\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M6 3v18l15-9z\"/></svg><span>게임 시작하기</span></button>",
+      "css": ".ds-btn-xl{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;height:52px;padding:0 20px;border:1px solid transparent;border-radius:14px;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;font-size:18px;font-weight:700;line-height:1.1;white-space:nowrap;cursor:pointer;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 160ms ease,border-color 160ms ease,color 160ms ease;height:76px;padding:0 40px;font-size:26px;border-radius:18px;background:#ff7a3d;color:#1a0e05;box-shadow:0 8px 20px -10px rgba(255,122,61,0.7);} .ds-btn-xl:hover{background:#ff8f5c;} .ds-btn-xl:active{transform:scale(0.97);} .ds-btn-xl:focus-visible{outline:3px solid #ffd23f;outline-offset:3px;}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Alternative paths beside the primary.",
+      "html": "<button class=\"ds-btn-secondary\">처음부터 다시</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;height:52px;padding:0 20px;border:1px solid transparent;border-radius:14px;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;font-size:18px;font-weight:700;line-height:1.1;white-space:nowrap;cursor:pointer;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 160ms ease,border-color 160ms ease,color 160ms ease;background:#213456;color:#fff4e0;border-color:rgba(201,211,227,0.16);} .ds-btn-secondary:hover{background:#2a4068;} .ds-btn-secondary:active{transform:scale(0.97);} .ds-btn-secondary:focus-visible{outline:3px solid #ffd23f;outline-offset:3px;}"
+    },
+    {
+      "name": "Yellow Button",
+      "kind": "button",
+      "refersTo": "button-yellow",
+      "description": "Boost actions such as hearing five more seconds.",
+      "html": "<button class=\"ds-btn-yellow\">5초만 더!</button>",
+      "css": ".ds-btn-yellow{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;height:52px;padding:0 20px;border:1px solid transparent;border-radius:14px;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;font-size:18px;font-weight:700;line-height:1.1;white-space:nowrap;cursor:pointer;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 160ms ease,border-color 160ms ease,color 160ms ease;background:#ffd23f;color:#1a0e05;box-shadow:0 8px 20px -10px rgba(255,210,63,0.6);} .ds-btn-yellow:hover{background:#ffdc66;} .ds-btn-yellow:active{transform:scale(0.97);} .ds-btn-yellow:focus-visible{outline:3px solid #ffd23f;outline-offset:3px;}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Home, skip and cancel escapes.",
+      "html": "<button class=\"ds-btn-ghost\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg><span>처음으로</span></button>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;height:52px;padding:0 20px;border:1px solid transparent;border-radius:14px;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;font-size:18px;font-weight:700;line-height:1.1;white-space:nowrap;cursor:pointer;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 160ms ease,border-color 160ms ease,color 160ms ease;background:transparent;color:#c9d3e3;} .ds-btn-ghost:hover{background:#213456;color:#fff4e0;} .ds-btn-ghost:focus-visible{outline:3px solid #ffd23f;outline-offset:3px;}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Recessed well for names, answers and admin data.",
+      "html": "<input class=\"ds-field\" placeholder=\"가수\" />",
+      "css": ".ds-field{width:280px;min-height:48px;padding:0 14px;border:1px solid rgba(201,211,227,0.32);border-radius:12px;background:#0a1322;color:#fff4e0;caret-color:#ff7a3d;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;font-size:17px;font-weight:600;transition:border-color 160ms ease,background-color 160ms ease;} .ds-field::placeholder{color:#8d9bb3;font-weight:500;} .ds-field:focus{outline:none;border-color:#ff7a3d;background:#0c1628;}"
+    },
+    {
+      "name": "Status Chips",
+      "kind": "chip",
+      "refersTo": "chip-ok",
+      "description": "Song status in admin: ok, soft, missing.",
+      "html": "<span class=\"ds-chip ds-chip-ok\">준비됨</span> <span class=\"ds-chip ds-chip-soft\">부를 곡 같음</span> <span class=\"ds-chip ds-chip-no\">주소 없음</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;font-size:13px;font-weight:700;} .ds-chip-ok{background:rgba(53,214,180,0.14);color:#35d6b4;} .ds-chip-soft{background:rgba(201,211,227,0.1);color:#c9d3e3;} .ds-chip-no{background:rgba(255,92,108,0.14);color:#ff8a95;}"
+    },
+    {
+      "name": "Topbar",
+      "kind": "nav",
+      "description": "Home on the left, caption and question count centred, tool on the right.",
+      "html": "<header class=\"ds-topbar\"><button class=\"ds-tb-home\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg><span>처음으로</span></button><div class=\"ds-tb-c\"><span class=\"ds-tb-title\">탑골공원</span><span class=\"ds-tb-count\"><b>3</b> / 10</span></div><div class=\"ds-tb-r\">점수판</div></header>",
+      "css": ".ds-topbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;height:64px;padding:0 20px;background:#0f1b2d;border-bottom:1px solid rgba(201,211,227,0.16);color:#fff4e0;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;} .ds-tb-home{justify-self:start;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 14px;border:0;border-radius:14px;background:transparent;color:#c9d3e3;font:inherit;font-weight:700;cursor:pointer;} .ds-tb-home:hover{background:#213456;color:#fff4e0;} .ds-tb-home:focus-visible{outline:3px solid #ffd23f;outline-offset:3px;} .ds-tb-c{display:flex;align-items:baseline;gap:16px;} .ds-tb-title{font-family:'Black Han Sans',sans-serif;font-size:28px;line-height:1;} .ds-tb-count{font-variant-numeric:tabular-nums;color:#c9d3e3;font-weight:700;font-size:22px;} .ds-tb-count b{color:#ffd23f;font-size:1.25em;} .ds-tb-r{justify-self:end;color:#c9d3e3;font-weight:700;}"
+    },
+    {
+      "name": "Scoreboard Row",
+      "kind": "card",
+      "refersTo": "board-row",
+      "description": "Ranked rows; first place tinted yellow.",
+      "html": "<ol class=\"ds-board\"><li class=\"ds-row ds-first\"><span class=\"ds-rank\">1</span><span class=\"ds-name\">민수</span><span class=\"ds-score\">2<small>점</small></span></li><li class=\"ds-row\"><span class=\"ds-rank\">2</span><span class=\"ds-name\">지은</span><span class=\"ds-score\">1<small>점</small></span></li></ol>",
+      "css": ".ds-board{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;width:420px;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;color:#fff4e0;} .ds-row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:60px;padding:6px 16px 6px 8px;border-radius:14px;background:#182841;border:1px solid rgba(201,211,227,0.16);} .ds-first{background:rgba(255,210,63,0.14);border-color:rgba(255,210,63,0.6);} .ds-rank{display:grid;place-items:center;font-family:'Black Han Sans',sans-serif;font-size:24px;color:#c9d3e3;font-variant-numeric:tabular-nums;} .ds-first .ds-rank{color:#ffd23f;} .ds-name{font-weight:700;font-size:22px;} .ds-score{font-family:'Black Han Sans',sans-serif;font-size:28px;color:#ffd23f;font-variant-numeric:tabular-nums;} .ds-first .ds-score{font-size:34px;} .ds-score small{font-family:'Pretendard Variable',Pretendard,sans-serif;font-size:15px;font-weight:700;margin-left:2px;color:#c9d3e3;}"
+    },
+    {
+      "name": "정답! Stamp",
+      "kind": "custom",
+      "description": "Signature correct-answer moment: rotated mint double-ring stamp that drops, presses and settles.",
+      "html": "<div class=\"ds-stamp-stage\"><div class=\"ds-stamp\"><span class=\"ds-stamp-ring\"></span><span class=\"ds-stamp-text\">정답!</span></div></div>",
+      "css": ".ds-stamp-stage{display:grid;place-items:center;padding:32px;background:rgba(8,14,26,0.84);} .ds-stamp{position:relative;display:grid;place-items:center;width:220px;aspect-ratio:1;border-radius:50%;border:10px solid #35d6b4;color:#35d6b4;background:radial-gradient(circle,#132e3b,#0f1b2d 70%);transform:rotate(-12deg);animation:ds-stamp 520ms both;} .ds-stamp::before{content:'';position:absolute;inset:10px;border-radius:50%;border:3px solid currentColor;opacity:.85;} .ds-stamp-text{font-family:'Black Han Sans',sans-serif;font-size:68px;line-height:1;letter-spacing:-0.02em;} .ds-stamp-ring{position:absolute;inset:-6px;border-radius:50%;border:4px solid #35d6b4;opacity:0;animation:ds-ink 600ms 230ms cubic-bezier(0.23,1,0.32,1) both;} .ds-stamp-stage:hover .ds-stamp{animation:none;} @keyframes ds-stamp{0%{opacity:0;transform:rotate(-4deg) scale(1.7);animation-timing-function:cubic-bezier(0.55,0,1,0.45);}45%{opacity:1;transform:rotate(-12deg) scale(0.92);animation-timing-function:cubic-bezier(0.23,1,0.32,1);}100%{opacity:1;transform:rotate(-12deg) scale(1);}} @keyframes ds-ink{0%{opacity:.7;transform:scale(.96);}100%{opacity:0;transform:scale(1.28);}} @media (prefers-reduced-motion:reduce){.ds-stamp{animation:none;}.ds-stamp-ring{display:none;}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Karaoke-Room Scoreboard",
+    "overview": "The whole app is one shared screen in a dark karaoke room: a deep navy ground, cream lettering set big like a Korean music-show caption, and one orange action that tells the room what happens next. It is read from the back of a classroom on a TV or a landscape tablet, so every screen is a single full-viewport stage (the body never scrolls), every control is at least 48px, and type is sized in viewport-height clamps rather than fixed steps.\n\nDensity is low and the hierarchy is blunt. Each screen has a topbar (home on the left, a Black Han Sans caption in the middle, a tool on the right), one stage in the middle, and a bottom row of big actions with the orange primary furthest right. Colour carries game meaning, not decoration: orange is \"do this next\", mint is \"correct\", yellow is \"points\", red is \"warning\". The one place the screen gets atmospheric is Home, where a slow orange/coral ShaderGradient bleeds in from two opposite corners over the navy; everywhere else is flat navy panels on navy ground.\n\nThe signature is the \"정답!\" stamp: a mint, double-ringed, inked circle rotated -12deg that drops in from 1.7x scale, presses to 0.92 and settles, with an ink ring that spreads and fades behind it.",
+    "keyCharacteristics": [
+      "Dark navy ground with tonal navy panels; cream text, never pure white.",
+      "Black Han Sans for every caption, title, number and score; Pretendard for everything a person reads as a sentence or presses as a button label.",
+      "One orange primary per screen, placed last in the action row.",
+      "Semantic accents: mint = correct, yellow = score and highlight, red = warning, coral only inside the gradient and the equalizer.",
+      "Fluid sizing by viewport height so 844x390 phones, 1024x768 / 1180x820 tablets and TVs all fit without scrolling.",
+      "Motion is short and settles with a strong ease-out; reduced motion collapses everything to a 200ms fade."
+    ],
+    "rules": [
+      {
+        "name": "The One Orange Rule",
+        "body": "A screen has exactly one Stage Orange filled control at a time, and it is the action that moves the game forward. Secondary paths are Raised Navy; skips and escapes are ghost.",
+        "section": "colors"
+      },
+      {
+        "name": "The Colour-Means-Something Rule",
+        "body": "Mint only ever says \"correct\", yellow only ever says \"points or highlight\", red only ever says \"warning\". Do not borrow them for decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cream-Not-White Rule",
+        "body": "Text is Cream on navy and On-Bright on bright fills. Pure #fff does not appear.",
+        "section": "colors"
+      },
+      {
+        "name": "The Caption Face Rule",
+        "body": "Black Han Sans is for captions, names, titles and numbers. Sentences and button labels are Pretendard. Never set a paragraph in the display face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Score Rule",
+        "body": "Every number that changes during play (question count, scores, ranks, timer slices, steppers) uses tabular numerals so the board does not jitter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Panel Rule",
+        "body": "Panels, cards and rows never cast shadows. They separate by tone and hairline. Shadows belong to bright buttons and floating layers only.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** give each screen one Stage Orange action and place it last (rightmost) in the action row.",
+      "**Do** keep text Cream on navy and On-Bright (#1a0e05) on orange, yellow, mint and red fills.",
+      "**Do** set captions, names, titles and all scores in Black Han Sans, and button labels and sentences in Pretendard.",
+      "**Do** use tabular numerals for every number that changes during play.",
+      "**Do** size type and controls with vh-based clamps and keep every control at least 48px tall.",
+      "**Do** separate surfaces by navy tone plus a 1px hairline; reserve shadows for bright buttons and floating layers.",
+      "**Do** use lucide-react line icons at 16–24px (up to 48px for hero states) beside labels.",
+      "**Do** collapse animation to a 200ms fade under prefers-reduced-motion and show the static gradient on Home."
+    ],
+    "donts": [
+      "**Don't** use purple anywhere in the palette (a brand commitment).",
+      "**Don't** use mint, yellow or red as decoration; each one carries a single game meaning.",
+      "**Don't** add emoji beyond the 🎵 in the title; icons are lucide-react.",
+      "**Don't** put shadows on panels, cards or list rows.",
+      "**Don't** show the YouTube video while a clip is being guessed; the cover is always on.",
+      "**Don't** let the page body scroll; only inner lists may.",
+      "**Don't** reuse the stamp's rotation, circle or ink-ring motion for anything except a correct answer."
+    ]
+  }
+}

@@ -6,23 +6,16 @@ export function normalize(s) {
     .replace(/[\s\p{P}\p{S}]/gu, '')
 }
 
-export function aliasList(aliases) {
-  return String(aliases || '')
-    .split(/[,，]/)
-    .map((a) => a.trim())
-    .filter(Boolean)
-}
-
-function matches(input, main, aliases) {
+function matches(input, candidates) {
   const n = normalize(input)
   if (!n) return false
-  return [main, ...aliases].some((c) => normalize(c) && normalize(c) === n)
+  return candidates.some((c) => normalize(c) && normalize(c) === n)
 }
 
+// 가수는 가수 이름·다른 가수 이름 중 하나, 제목은 제목·다른 노래 제목 중 하나와 같으면 정답
 export function checkAnswer(song, artist, title) {
-  const aliases = aliasList(song.aliases)
   return {
-    artist: matches(artist, song.artist, aliases),
-    title: matches(title, song.title, aliases),
+    artist: matches(artist, [song.artist, ...(song.artistAliases || [])]),
+    title: matches(title, [song.title, ...(song.titleAliases || [])]),
   }
 }

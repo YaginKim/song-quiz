@@ -5,6 +5,12 @@ const ADMIN_KEY = 'songQuiz.admin'
 
 export const uid = (p = 'x') => `${p}${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
 
+// 예전 형식(aliases: "a, b")도 읽어서 가수·제목 다른 정답 목록으로 옮긴다
+const list = (v) =>
+  (Array.isArray(v) ? v : String(v || '').split(/[,，]/))
+    .map((x) => String(x).trim())
+    .filter((x, i, a) => x && a.indexOf(x) === i)
+
 const num = (v) => (v === null || v === undefined || v === '' || Number.isNaN(Number(v)) ? null : Math.max(0, Math.floor(Number(v))))
 
 export function emptySong() {
@@ -12,7 +18,8 @@ export function emptySong() {
     id: uid('s'),
     artist: '',
     title: '',
-    aliases: '',
+    artistAliases: [],
+    titleAliases: [],
     quiz: { url: '', start: 0 },
     sing: { url: '', intro: null, chorus: null, chorus2: null },
   }
@@ -30,7 +37,8 @@ export function sanitize(data) {
         id: String(s.id || uid('s')),
         artist: String(s.artist || ''),
         title: String(s.title || ''),
-        aliases: String(s.aliases || ''),
+        artistAliases: list(s.artistAliases ?? s.aliases),
+        titleAliases: list(s.titleAliases ?? s.aliases),
         quiz: { url: String(s.quiz?.url || ''), start: num(s.quiz?.start) ?? 0 },
         sing: {
           url: String(s.sing?.url || ''),

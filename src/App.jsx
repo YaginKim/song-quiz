@@ -69,20 +69,15 @@ export default function App() {
   }
 
   const nextQuestion = () => {
-    if (game.index + 1 >= game.queue.length) {
-      // 결과 화면의 1등 문구를 알림이 가리지 않게
-      clearTimeout(toastTimer.current)
-      setToast(null)
-      setScreen('results')
-    }
+    if (game.index + 1 >= game.queue.length) setScreen('results')
     else {
       setGame((g) => ({ ...g, index: g.index + 1 }))
       setScreen('quiz')
     }
   }
 
-  const award = (friendIds) => {
-    const add = { [winnerId]: 2 }
+  const award = (friendIds, winner = winnerId) => {
+    const add = { [winner]: 2 }
     for (const f of friendIds) add[f] = (add[f] || 0) + 1
     setRounds((rs) => {
       const last = rs[rs.length - 1]
@@ -91,8 +86,7 @@ export default function App() {
       return [...rs.slice(0, -1), { ...last, scores }]
     })
     const name = (id) => players.find((p) => p.id === id)?.name
-    // 결과 화면으로 갈 때는 알림이 1등 문구를 가리지 않게 생략(점수는 순위표에 바로 보임)
-    if (game.index + 1 < game.queue.length) notify([`+2 ${name(winnerId)}`, ...friendIds.map((f) => `+1 ${name(f)}`)].join(', '))
+    notify([`+2 ${name(winner)}`, ...friendIds.map((f) => `+1 ${name(f)}`)].join(', '))
     nextQuestion()
   }
 
@@ -156,6 +150,7 @@ export default function App() {
           setScreen('sing')
         }}
         onReveal={nextQuestion}
+        onSkipCorrect={(id) => award([], id)}
       />
     )
   else if (screen === 'sing' && song)
@@ -207,7 +202,8 @@ export default function App() {
         onConfirm={goHome}
         onCancel={() => setAskHome(false)}
       />
-      <Toast message={toast} />
+      {/* 결과 화면에서는 1등 문구를 가리지 않게 아래쪽에 */}
+      <Toast message={toast} placement={screen === 'results' ? 'bottom' : 'top'} />
       <div className="rotate-notice" role="alert">
         <RotateCw size={48} aria-hidden="true" />
         <p>가로로 돌려 주세요</p>

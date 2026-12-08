@@ -1715,6 +1715,55 @@ a {
 .form-row > .field-label:not(.grow):not(.time-field) {
   flex: 1 1 180px;
 }
+.form-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.form-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.alias label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.alias-row {
+  display: flex;
+  gap: 8px;
+}
+.alias-row .btn {
+  flex: none;
+}
+.alias-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.alias-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 48px;
+  padding: 0 0 0 14px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 16px;
+}
+.alias-chip .btn-mini {
+  width: 44px;
+  height: 44px;
+}
+
 .form-group {
   margin: 0;
   padding: 12px 14px 14px;
@@ -1874,6 +1923,14 @@ a {
   justify-content: center;
   pointer-events: none;
 }
+.toast-wrap.is-bottom {
+  top: auto;
+  bottom: calc(var(--btn-lg-h) + 2 * var(--gap) + 16px + env(safe-area-inset-bottom));
+}
+.toast-wrap.is-bottom .toast {
+  animation-name: toast-up;
+}
+
 .toast {
   max-width: calc(100vw - 32px);
   padding: 14px 28px;
@@ -2048,6 +2105,13 @@ a {
   from {
     opacity: 0;
     transform: translateX(16px);
+  }
+}
+
+@keyframes toast-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
   }
 }
 

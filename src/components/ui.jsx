@@ -81,9 +81,9 @@ export function ConfirmDialog({ open, title, body, confirmLabel, cancelLabel = '
   )
 }
 
-export function Toast({ message }) {
+export function Toast({ message, placement = 'top' }) {
   return (
-    <div className="toast-wrap" aria-live="polite">
+    <div className={`toast-wrap is-${placement}`} aria-live="polite">
       {message && (
         <div className="toast" key={message.key}>
           {message.text}

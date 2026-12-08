@@ -289,20 +289,33 @@ function SongItem({ song, open, onToggle, onChange, onPreview, onDelete }) {
 
       {open && (
         <div className="song-form">
-          <div className="form-row">
-            <label className="field-label">
-              가수
-              <input className="field" value={song.artist} onChange={(e) => set({ artist: e.target.value })} />
-            </label>
-            <label className="field-label">
-              노래 제목
-              <input className="field" value={song.title} onChange={(e) => set({ title: e.target.value })} />
-            </label>
-            <label className="field-label grow">
-              다른 정답 (선택)
-              <input className="field" value={song.aliases} placeholder="쉼표로 여러 개: 방탄소년단, BTS" onChange={(e) => set({ aliases: e.target.value })} />
-            </label>
+          <div className="form-cols">
+            <div className="form-col">
+              <label className="field-label">
+                가수
+                <input className="field" value={song.artist} onChange={(e) => set({ artist: e.target.value })} />
+              </label>
+              <AliasInput
+                label="다른 가수 이름"
+                placeholder="예: BTS"
+                values={song.artistAliases}
+                onChange={(v) => set({ artistAliases: v })}
+              />
+            </div>
+            <div className="form-col">
+              <label className="field-label">
+                노래 제목
+                <input className="field" value={song.title} onChange={(e) => set({ title: e.target.value })} />
+              </label>
+              <AliasInput
+                label="다른 노래 제목"
+                placeholder="예: Dynamite"
+                values={song.titleAliases}
+                onChange={(v) => set({ titleAliases: v })}
+              />
+            </div>
           </div>
+          <p className="muted small">띄어쓰기·대소문자·문장부호는 달라도 정답으로 쳐요. 영어 이름, 줄임말처럼 다르게 쓸 수 있는 답만 추가해 주세요.</p>
 
           <fieldset className="form-group">
             <legend>
@@ -361,6 +374,59 @@ function SongItem({ song, open, onToggle, onChange, onPreview, onDelete }) {
         </div>
       )}
     </li>
+  )
+}
+
+function AliasInput({ label, values, onChange, placeholder }) {
+  const [text, setText] = useState('')
+  const add = () => {
+    const parts = text
+      .split(/[,，]/)
+      .map((t) => t.trim())
+      .filter(Boolean)
+    if (!parts.length) return
+    onChange([...values, ...parts.filter((p, i) => !values.includes(p) && parts.indexOf(p) === i)])
+    setText('')
+  }
+  return (
+    <div className="field-label alias">
+      <label>
+        <span>
+          {label} <span className="muted">(선택, 여러 개)</span>
+        </span>
+        <span className="alias-row">
+          <input
+            className="field"
+            value={text}
+            placeholder={placeholder}
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault()
+                add()
+              }
+            }}
+            onBlur={add}
+          />
+          <button type="button" className="btn btn-secondary btn-sm" onMouseDown={(e) => e.preventDefault()} onClick={add} disabled={!text.trim()}>
+            <Plus size={18} aria-hidden="true" />
+            추가
+          </button>
+        </span>
+      </label>
+      {values.length > 0 && (
+        <ul className="alias-chips">
+          {values.map((v) => (
+            <li key={v} className="alias-chip">
+              <span>{v}</span>
+              <button type="button" className="btn-mini" onClick={() => onChange(values.filter((x) => x !== v))} aria-label={`${v} 지우기`}>
+                <X size={18} aria-hidden="true" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   )
 }
 

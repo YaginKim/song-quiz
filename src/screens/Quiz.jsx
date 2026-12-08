@@ -12,6 +12,7 @@ import {
   X,
   Mic,
   CircleAlert,
+  CircleCheckBig,
 } from 'lucide-react'
 import { TopBar, Modal, YouTubeLink, Equalizer } from '../components/ui.jsx'
 import Scoreboard from '../components/Scoreboard.jsx'
@@ -22,7 +23,7 @@ import { checkAnswer } from '../lib/answer.js'
 
 const SLICE = 5
 
-export default function Quiz({ onHome, category, song, index, total, players, roundScores, totals, showTotals, onCorrect, onReveal }) {
+export default function Quiz({ onHome, category, song, index, total, players, roundScores, totals, showTotals, onCorrect, onReveal, onSkipCorrect }) {
   const hostRef = useRef(null)
   const { playerRef, ready, state, error } = useYouTubePlayer(hostRef)
   const video = parseYouTube(song.quiz.url)
@@ -40,7 +41,7 @@ export default function Quiz({ onHome, category, song, index, total, players, ro
   const [active, setActive] = useState(false)
   const [needTap, setNeedTap] = useState(false)
 
-  const [step, setStep] = useState(null) // 'who' | 'type' | 'wrong' | 'correct' | 'reveal' | 'scores'
+  const [step, setStep] = useState(null) // 'who' | 'type' | 'wrong' | 'correct' | 'reveal' | 'scores' | 'skip'
   const [who, setWho] = useState(null)
   const [artist, setArtist] = useState('')
   const [title, setTitle] = useState('')
@@ -162,10 +163,13 @@ export default function Quiz({ onHome, category, song, index, total, players, ro
       <TopBar
         onHome={onHome}
         right={
+          <>
+          <YouTubeLink href={video && watchUrl(video.id, start)} />
           <button type="button" className="btn btn-ghost" onClick={() => setStep('scores')}>
             <Trophy size={20} aria-hidden="true" />
             점수판
           </button>
+          </>
         }
       >
         <span className="topbar-title">{category.name}</span>
@@ -223,7 +227,10 @@ export default function Quiz({ onHome, category, song, index, total, players, ro
             <Eye size={20} aria-hidden="true" />
             정답 공개하고 넘어가기
           </button>
-          <YouTubeLink href={video && watchUrl(video.id, start)} />
+          <button type="button" className="btn btn-ghost btn-reveal" onClick={() => { if (active) stopAt(); setStep('skip') }}>
+            <CircleCheckBig size={20} aria-hidden="true" />
+            맞은 걸로 치고 넘어가기
+          </button>
         </div>
         <div className="qa-main">
           {!listened ? (
@@ -272,6 +279,27 @@ export default function Quiz({ onHome, category, song, index, total, players, ro
                 setStep('type')
               }}
             >
+              <span className="who-name">{p.name}</span>
+              {p.chant && <span className="who-chant">“{p.chant}”</span>}
+            </button>
+          ))}
+        </div>
+      </Modal>
+
+      {/* 맞은 걸로 치고 넘어가기: 이름만 고르면 +2점 */}
+      <Modal open={step === 'skip'} onClose={() => setStep(null)} label="맞은 걸로 치고 넘어가기" className="modal-wide">
+        <div className="modal-head">
+          <div>
+            <h2 className="modal-title">누가 맞혔나요?</h2>
+            <p className="modal-body">이름을 누르면 +2점을 주고 바로 다음 문제로 넘어가요.</p>
+          </div>
+          <button type="button" className="btn btn-secondary" onClick={() => setStep(null)}>
+            취소
+          </button>
+        </div>
+        <div className="who-grid" data-n={players.length}>
+          {players.map((p) => (
+            <button key={p.id} type="button" className="btn who-btn" onClick={() => onSkipCorrect(p.id)}>
               <span className="who-name">{p.name}</span>
               {p.chant && <span className="who-chant">“{p.chant}”</span>}
             </button>
