@@ -26,7 +26,7 @@ import { checkAnswer } from '../lib/answer.js'
 
 const SLICE = 5
 
-export default function Quiz({ onHome, category, song, index, total, players, roundScores, totals, showTotals, onCorrect, onReveal, onSkipCorrect }) {
+export default function Quiz({ onHome, category, song, index, total, players, roundScores, totals, showTotals, onCorrect, onNoSing, onReveal, onSkipCorrect }) {
   const hostRef = useRef(null)
   const { playerRef, ready, state, error } = useYouTubePlayer(hostRef)
   const video = parseYouTube(song.quiz.url)
@@ -442,10 +442,16 @@ export default function Quiz({ onHome, category, song, index, total, players, ro
           name={winner?.name}
           answer={`${song.artist} - ${song.title}`}
           action={
-            <button type="button" className="btn btn-primary btn-xl" onClick={() => onCorrect(who)} autoFocus>
-              <Mic size={24} aria-hidden="true" />
-              부르러 가기
-            </button>
+            <div className="stamp-actions">
+              <p className="stamp-ask">노래도 불러 볼까요?</p>
+              <button type="button" className="btn btn-primary btn-xl" onClick={() => onCorrect(who)} autoFocus>
+                <Mic size={24} aria-hidden="true" />
+                부르기 <span className="btn-points">+3점</span>
+              </button>
+              <button type="button" className="btn btn-secondary btn-lg" onClick={() => onNoSing(who)}>
+                안 부르고 {index + 1 >= total ? '결과 보기' : '다음 문제'} <span className="btn-points">+2점</span>
+              </button>
+            </div>
           }
         />
       )}

@@ -1,14 +1,24 @@
 import { useState } from 'react'
-import { Megaphone, Ear, Mic, ListMusic, Users, Trophy, ChevronLeft, ChevronRight, Play, SkipForward } from 'lucide-react'
+import { Megaphone, Ear, Mic, ListMusic, Users, Trophy, LayoutGrid, ChevronLeft, ChevronRight, Play, SkipForward } from 'lucide-react'
 import { TopBar } from '../components/ui.jsx'
 
 const STEPS = [
   { icon: Megaphone, title: '나만의 구호 정하기', body: '각자 자신이 외칠 구호를 정해요.', note: '10글자 이내!' },
+  {
+    icon: LayoutGrid,
+    title: '분류와 곡 수 고르기',
+    body: '분류를 고르고 몇 곡 할지 정해요. 10곡부터 5곡씩 고를 수 있고, [전체]를 고르면 그 분류의 노래를 모두 해요.',
+    note: '[전체 노래]를 고르면 모든 분류의 노래가 섞여 나와요!',
+  },
   { icon: Ear, title: '듣고, 손 들고, 외치기', body: '노래를 3~5초 정도 듣고 손을 들면서 자신이 정한 구호를 외쳐요.' },
-  { icon: ListMusic, title: '제목과 가수 말하기', body: '노래 제목과 가수를 말해요.' },
-  { icon: Mic, title: '한 소절 부르기', body: '노래의 도입 / 후렴 / 2절 후렴 중에서 버튼을 누르고 한 소절 불러요.' },
+  { icon: ListMusic, title: '가수와 제목 맞히기', body: '가수와 노래 제목을 말하고, 화면에 가수를 먼저 쓰고 [다음], 노래 제목을 쓰고 [제출]해요.' },
+  {
+    icon: Mic,
+    title: '부를지 고르고 한 소절 부르기',
+    body: '맞히면 노래를 부를지 골라요. 부른다면 노래방 MR과 음원 중에서 고르고, 도입 / 후렴 / 2절 후렴 버튼을 눌러 한 소절 불러요.',
+  },
   { icon: Users, title: '친구와 함께 부르기', body: '혼자 부르기 힘들다면 최대 2명을 골라 함께 불러요.' },
-  { icon: Trophy, title: '점수', body: '제목과 가수를 모두 맞히면 2점, 함께 부른 친구는 1점씩!', score: true },
+  { icon: Trophy, title: '점수', body: '맞히고 노래까지 부르면 3점, 맞히기만 하면 2점, 함께 불러 준 친구는 1점씩!', score: true },
 ]
 
 export default function Tutorial({ onHome, onDone }) {
@@ -46,7 +56,8 @@ export default function Tutorial({ onHome, onDone }) {
             {step.note && <p className="tut-note">{step.note}</p>}
             {step.score && (
               <div className="tut-score">
-                <span className="pill pill-mint">맞힌 사람 +2</span>
+                <span className="pill pill-mint">맞히고 부르기 +3</span>
+                <span className="pill pill-mint">맞히기만 +2</span>
                 <span className="pill pill-yellow">함께 부른 친구 +1</span>
               </div>
             )}

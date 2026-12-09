@@ -880,6 +880,74 @@ a {
 .cat-btn:not(:disabled) .cat-meta {
   color: var(--primary);
 }
+.cat-all {
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 72px;
+  margin-top: clamp(10px, 2vh, 20px);
+  padding: 14px 22px;
+  justify-content: flex-start;
+  gap: 12px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  white-space: normal;
+  text-align: left;
+}
+.cat-all:not(:disabled) {
+  border-color: rgba(255, 122, 61, 0.5);
+  color: var(--primary);
+}
+.cat-all-name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(24px, 4.6vh, 34px);
+  color: var(--text);
+}
+.cat-all:disabled .cat-all-name {
+  color: inherit;
+}
+.cat-all-meta {
+  font-size: 17px;
+  font-weight: 700;
+}
+.cat-all-played {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--mint);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.count-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.count-btn {
+  min-height: 72px;
+  height: auto;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: var(--surface-2);
+  border: 2px solid var(--line);
+  font-size: 24px;
+  font-weight: 800;
+  white-space: normal;
+}
+.count-btn.is-all {
+  grid-column: span 2;
+}
+.count-btn.is-on {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--bg);
+}
+
 .cat-hint {
   margin-top: clamp(12px, 2.4vh, 24px);
   padding: 16px 20px;
@@ -1365,6 +1433,30 @@ a {
   gap: var(--gap);
 }
 
+.sing-mode {
+  flex: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sing-mode-label {
+  margin-right: 4px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.btn-mode {
+  min-width: 120px;
+  background: var(--surface-2);
+  border: 2px solid var(--line-strong);
+  font-size: 19px;
+}
+.btn-mode.is-on {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--on-primary);
+}
+
 .sing-controls {
   flex: none;
   display: flex;
@@ -1740,6 +1832,35 @@ a {
 }
 .cat-add {
   align-self: stretch;
+}
+.cat-item-all {
+  border-style: dashed;
+}
+.cat-item-all .cat-pick {
+  padding-right: 14px;
+}
+.cat-item-all .cat-item-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.all-detail {
+  display: grid;
+  gap: 14px;
+  max-width: 760px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.all-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-weight: 700;
 }
 
 .cat-detail {
@@ -2465,5 +2586,117 @@ a {
   }
   .modal-answer .btn-link {
     min-height: 32px;
+  }
+}
+
+@media (max-height: 480px) {
+  .cat-all {
+    min-height: 56px;
+    padding: 8px 18px;
+  }
+  .count-grid {
+    margin-top: 8px;
+    gap: 8px;
+  }
+  .count-btn {
+    min-height: 56px;
+    font-size: 20px;
+  }
+  .modal-count .modal-actions {
+    margin-top: 10px;
+  }
+}
+
+/* 정답 도장 아래: 부를지 고르기 */
+.stamp-actions {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+.stamp-ask {
+  font-size: clamp(18px, 3vh, 22px);
+  font-weight: 700;
+  color: var(--text);
+}
+.btn-points {
+  margin-left: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(15, 27, 45, 0.22);
+  font-size: 0.85em;
+  font-weight: 800;
+}
+.btn-secondary .btn-points {
+  background: rgba(255, 255, 255, 0.1);
+}
+.sing-skip {
+  align-self: center;
+  color: var(--muted);
+}
+@media (max-height: 480px) {
+  .stamp-actions {
+    gap: 6px;
+    margin-top: 0;
+  }
+  .stamp-ask {
+    font-size: 16px;
+  }
+}
+
+.form-sub {
+  margin-top: 4px;
+  word-break: keep-all;
+}
+
+@media (max-height: 480px) {
+  .sing-mode .sing-mode-label {
+    display: none;
+  }
+  .btn-mode {
+    min-height: 44px;
+    min-width: 100px;
+    font-size: 17px;
+  }
+}
+
+.orig-times {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+}
+.check-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  font-weight: 700;
+  cursor: pointer;
+  word-break: keep-all;
+}
+.check-line input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--primary);
+  flex: none;
+}
+
+/* 폰 가로: 부르기 패널 여백 줄여 친구 목록 자리 확보 */
+@media (max-height: 480px) {
+  .sing-panel {
+    gap: 6px;
+    overflow-y: auto;
+  }
+  .sing-panel .friend-grid {
+    flex: none;
+    min-height: 48px;
+    overflow: visible;
+  }
+  .sing-skip {
+    min-height: 36px;
+    font-size: 14px;
+  }
+  .sing-next {
+    min-height: 48px;
   }
 }

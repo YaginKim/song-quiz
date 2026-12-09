@@ -20,7 +20,7 @@ export function emptySong() {
     title: '',
     artistAliases: [],
     titleAliases: [],
-    quiz: { url: '', start: 0 },
+    quiz: { url: '', start: 0, intro: null, chorus: null, chorus2: null },
     sing: { url: '', intro: null, chorus: null, chorus2: null },
   }
 }
@@ -30,6 +30,7 @@ export function sanitize(data) {
   return {
     version: 1,
     updatedAt: num(data.updatedAt) ?? 0,
+    allQuestionCount: Math.max(1, num(data.allQuestionCount) || 10), // [전체 노래]의 기본 문제 수
     categories: data.categories.map((c, i) => ({
       id: String(c.id || uid('c')),
       name: String(c.name || `분류 ${i + 1}`).slice(0, 30),
@@ -40,7 +41,14 @@ export function sanitize(data) {
         title: String(s.title || ''),
         artistAliases: list(s.artistAliases ?? s.aliases),
         titleAliases: list(s.titleAliases ?? s.aliases),
-        quiz: { url: String(s.quiz?.url || ''), start: num(s.quiz?.start) ?? 0 },
+        // 음원으로 부를 때 쓰는 구간(선택)
+        quiz: {
+          url: String(s.quiz?.url || ''),
+          start: num(s.quiz?.start) ?? 0,
+          intro: num(s.quiz?.intro),
+          chorus: num(s.quiz?.chorus),
+          chorus2: num(s.quiz?.chorus2),
+        },
         sing: {
           url: String(s.sing?.url || ''),
           intro: num(s.sing?.intro),
@@ -102,4 +110,34 @@ export function shuffle(arr) {
     ;[a[i], a[j]] = [a[j], a[i]]
   }
   return a
+}
+
+// [전체 노래]: 모든 분류의 노래를 합친 분류. 저장하지 않고 그때그때 만든다.
+// 같은 영상 + 같은 시작 시각이면 같은 문제로 보고 한 번만 넣는다.
+export const ALL_ID = '__all__'
+export function allSongsCategory(data) {
+  const seen = new Set()
+  const songs = []
+  for (const c of data.categories)
+    for (const s of playableSongs(c)) {
+      const key = `${parseYouTube(s.quiz.url).id}@${s.quiz.start || 0}`
+      if (seen.has(key)) continue
+      seen.add(key)
+      songs.push(s)
+    }
+  return { id: ALL_ID, name: '전체 노래', questionCount: data.allQuestionCount || 10, songs }
+}
+
+// 문제 수 선택지: 10곡부터 5곡씩, 곡 수보다 적은 것까지 + 마지막에 전체
+export function countOptions(total) {
+  const list = []
+  for (let k = 10; k < total; k += 5) list.push(k)
+  if (total > 0) list.push(total)
+  return list
+}
+// 관리자가 정한 수에 가장 가까운 선택지 (같은 거리면 적은 쪽)
+export function nearestOption(options, want) {
+  let best = options[0]
+  for (const k of options) if (Math.abs(k - want) < Math.abs(best - want)) best = k
+  return best
 }

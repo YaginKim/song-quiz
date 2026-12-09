@@ -192,7 +192,7 @@ The signature is the "정답!" stamp: a mint, double-ringed, inked circle rotate
 A night-time karaoke palette: deep navy layers lit by stage orange, with mint, yellow and red each owning one game meaning.
 
 ### Primary
-- **Stage Orange** (stage-orange): the single next action on every screen (게임 시작하기, 정답확인, 부르러 가기, 다른 분류 하기), the active tutorial dot, the selected player count, category "N곡" meta, input focus border, selection highlight, caret and `accent-color`. Text on it is always On-Bright brown-black, never white.
+- **Stage Orange** (stage-orange): the single next action on every screen (게임 시작하기, 정답확인, 부르기, N곡 시작, 다른 분류 하기), the active tutorial dot, the selected player count, category "N곡" meta, input focus border, selection highlight, caret and `accent-color`. Text on it is always On-Bright brown-black, never white.
 - **Stage Orange Hi** (stage-orange-hi): hover state of the primary on fine pointers only.
 
 ### Secondary
@@ -286,7 +286,7 @@ Big, warm and blunt: a press scales to 0.97 over 160ms with the strong ease-out;
 
 ### Chips and Pills
 - **Chips** (13px, 700, capsule, 3px 10px): tinted 14% fills of mint (ok), mist (soft) or red (missing) with matching text, used for song status in admin.
-- **Pills** (800, capsule, 4px 12px): solid mint or yellow with On-Bright text for point values (+2, +1).
+- **Pills** (800, capsule, 4px 12px): solid mint or yellow with On-Bright text for point values (+3, +2, +1).
 
 ### Cards / Containers
 - **Corner Style:** 24px for modals, tutorial card and category cards; 22px for the player frame and sing panel; 14–16px for list rows.

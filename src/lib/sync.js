@@ -60,7 +60,8 @@ export async function fetchSite() {
 }
 
 // 분류·노래 내용이 같은지 (올린 시각은 빼고 비교)
-export const sameList = (a, b) => JSON.stringify(a?.categories) === JSON.stringify(b?.categories)
+export const sameList = (a, b) =>
+  JSON.stringify([a?.categories, a?.allQuestionCount]) === JSON.stringify([b?.categories, b?.allQuestionCount])
 
 const toBase64 = (text) => {
   const bytes = new TextEncoder().encode(text)

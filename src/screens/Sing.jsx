@@ -11,15 +11,34 @@ const SECTIONS = [
   { key: 'chorus2', label: '2절 후렴' },
 ]
 
-export default function Sing({ onHome, category, song, winner, players, isLast, onDone }) {
+export default function Sing({ onHome, category, song, winner, players, isLast, onDone, onNoSing }) {
   const hostRef = useRef(null)
   const noHost = useRef(null)
-  const video = parseYouTube(song.sing.url) || parseYouTube(song.quiz.url)
+  // 노래방 MR(부를 노래 링크)과 음원(맞출 노래 링크) 중에서 골라 부른다
+  const mr = parseYouTube(song.sing.url)
+  const orig = parseYouTube(song.quiz.url)
+  const hasChoice = !!(mr && orig && mr.id !== orig.id)
+  const [mode, setMode] = useState(mr ? 'mr' : 'orig')
+  const video = mode === 'mr' ? mr || orig : orig
+  // 구간 시각: MR은 부를 노래 구간, 음원은 음원 구간(없으면 맞출 부분부터)
+  const sections =
+    hasChoice && mode === 'orig'
+      ? [{ key: 'start', label: '맞출 부분부터' }, ...SECTIONS]
+      : SECTIONS
+  // 음원 구간은 기본적으로 노래방 MR과 같은 시각. 관리자가 따로 정한 것만 바꿔 쓴다
+  const origTimes = {
+    start: song.quiz.start,
+    intro: song.quiz.intro ?? song.sing.intro,
+    chorus: song.quiz.chorus ?? song.sing.chorus,
+    chorus2: song.quiz.chorus2 ?? song.sing.chorus2,
+  }
+  const times = hasChoice && mode === 'orig' ? origTimes : song.sing
   const known = useEmbedStatus(video?.id)
   // 관리자 화면에서 이미 "막힘"으로 확인된 영상은 사이트 안 재생을 시도하지 않는다
   const skipEmbed = known === 'blocked'
-  const { playerRef, ready, state, error } = useYouTubePlayer(skipEmbed ? noHost : hostRef)
-  const first = SECTIONS.map((s) => song.sing[s.key]).find((v) => v !== null && v !== undefined) ?? 0
+  const { playerRef, ready, state, error, setError } = useYouTubePlayer(skipEmbed ? noHost : hostRef)
+  const firstOf = (t) => SECTIONS.map((s) => t[s.key]).find((v) => v !== null && v !== undefined) ?? t.start ?? 0
+  const first = firstOf(times)
   const [section, setSection] = useState(null)
   const [friends, setFriends] = useState([])
   const [lastTime, setLastTime] = useState(first)
@@ -31,7 +50,20 @@ export default function Sing({ onHome, category, song, winner, players, isLast, 
   useEffect(() => {
     if (ready && video && !external) playerRef.current?.cueVideoById({ videoId: video.id, startSeconds: first })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready])
+  }, [ready, video?.id])
+
+  const switchMode = (m) => {
+    if (m === mode) return
+    try {
+      playerRef.current?.stopVideo?.()
+    } catch {
+      /* 무시 */
+    }
+    setError(null)
+    setSection(null)
+    setMode(m)
+    setLastTime(firstOf(m === 'orig' ? origTimes : song.sing))
+  }
 
   useEffect(() => {
     if (error && video) reportEmbedError(video.id, error)
@@ -41,7 +73,7 @@ export default function Sing({ onHome, category, song, winner, players, isLast, 
   const playing = state === YT_STATE.PLAYING || state === YT_STATE.BUFFERING
 
   const jump = (s) => {
-    const t = song.sing[s.key]
+    const t = times[s.key]
     const p = playerRef.current
     if (!p || t === null || t === undefined) return
     setSection(s.key)
@@ -71,6 +103,26 @@ export default function Sing({ onHome, category, song, winner, players, isLast, 
       </TopBar>
       <section className="sing-body">
         <div className="sing-left">
+          {hasChoice && (
+            <div className="sing-mode" role="radiogroup" aria-label="무엇으로 부를까요?">
+              <span className="sing-mode-label">무엇으로 부를까요?</span>
+              {[
+                ['mr', '노래방 MR'],
+                ['orig', '음원'],
+              ].map(([m, name]) => (
+                <button
+                  key={m}
+                  type="button"
+                  role="radio"
+                  aria-checked={mode === m}
+                  className={`btn btn-mode ${mode === m ? 'is-on' : ''}`}
+                  onClick={() => switchMode(m)}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          )}
           <div className="player-frame is-visible">
             {!skipEmbed && <div className="yt-host" ref={hostRef} />}
             {external && (
@@ -102,8 +154,8 @@ export default function Sing({ onHome, category, song, winner, players, isLast, 
             )}
           </div>
           <div className="sing-controls">
-            {SECTIONS.map((s) => {
-              const t = song.sing[s.key]
+            {sections.map((s) => {
+              const t = times[s.key]
               const off = t === null || t === undefined
               if (external && video && !off)
                 return (
@@ -148,13 +200,13 @@ export default function Sing({ onHome, category, song, winner, players, isLast, 
           <div className="singer">
             <Mic size={22} aria-hidden="true" />
             <span className="singer-name">{winner.name}</span>
-            <span className="pill pill-mint">+2</span>
+            <span className="pill pill-mint">+3</span>
           </div>
           <p className="song-line">
             {song.artist} - {song.title}
           </p>
           <h2 className="panel-title">
-            함께 부른 친구 <span className="muted">최대 2명 · {friends.length}/2</span>
+            함께 부른 친구 <span className="muted">+1점 · 최대 2명 · {friends.length}/2</span>
           </h2>
           <div className="friend-grid">
             {others.length === 0 && <p className="muted">혼자 하는 게임이에요.</p>}
@@ -178,6 +230,9 @@ export default function Sing({ onHome, category, song, winner, players, isLast, 
           <button type="button" className="btn btn-primary btn-lg sing-next" onClick={() => onDone(friends)}>
             {isLast ? '점수 주고 결과 보기' : '점수 주고 다음 문제'}
             <ChevronRight size={22} aria-hidden="true" />
+          </button>
+          <button type="button" className="btn btn-ghost btn-sm sing-skip" onClick={onNoSing}>
+            안 불렀어요 (맞힌 점수 +2점만)
           </button>
         </aside>
       </section>

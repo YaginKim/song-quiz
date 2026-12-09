@@ -22,6 +22,8 @@ import {
   CloudCheck,
   KeyRound,
   CircleHelp,
+  Shuffle,
+  Lock,
 } from 'lucide-react'
 import { TopBar, ConfirmDialog, Modal, YouTubeLink } from '../components/ui.jsx'
 import { getToken, setToken, fetchSite, TOKEN_PAGE } from '../lib/sync.js'
@@ -29,7 +31,7 @@ import { useYouTubePlayer } from '../lib/useYouTube.js'
 import { parseYouTube } from '../lib/youtube.js'
 import { checkEmbed, useEmbedStatus, getEmbedStatus } from '../lib/embed.js'
 import { formatTime, parseTime } from '../lib/time.js'
-import { emptySong, exportFile, sanitize, uid, playableSongs } from '../lib/storage.js'
+import { emptySong, exportFile, sanitize, uid, playableSongs, allSongsCategory, ALL_ID } from '../lib/storage.js'
 
 export default function Admin({ data, setData, saved, dirty, pending, siteNewer, onHome, onPublish, onLoadSite, notify }) {
   const [selId, setSelId] = useState(data.categories[0]?.id ?? null)
@@ -105,7 +107,9 @@ export default function Admin({ data, setData, saved, dirty, pending, siteNewer,
   }
 
   const cats = data.categories
-  const sel = cats.find((c) => c.id === selId) || cats[0] || null
+  const allSel = selId === ALL_ID
+  const sel = allSel ? null : cats.find((c) => c.id === selId) || cats[0] || null
+  const all = allSongsCategory(data)
 
   const updateCats = (fn) => setData((d) => ({ ...d, categories: fn(d.categories) }))
   const updateCat = (id, patch) => updateCats((cs) => cs.map((c) => (c.id === id ? { ...c, ...patch } : c)))
@@ -265,6 +269,15 @@ export default function Admin({ data, setData, saved, dirty, pending, siteNewer,
               </li>
             ))}
           </ul>
+          {/* 자동으로 만들어지는 [전체 노래]: 이름·순서·삭제 없음 */}
+          <div className={`cat-item cat-item-all ${allSel ? 'is-on' : ''}`}>
+            <button type="button" className="cat-pick" onClick={() => { setSelId(ALL_ID); setOpenSong(null) }} aria-current={allSel}>
+              <span className="cat-item-name">
+                <Shuffle size={16} aria-hidden="true" /> 전체 노래
+              </span>
+              <span className="cat-item-count">{all.songs.length}곡</span>
+            </button>
+          </div>
           <button type="button" className="btn btn-secondary btn-sm cat-add" onClick={addCategory}>
             <Plus size={18} aria-hidden="true" />
             분류 추가
@@ -272,7 +285,30 @@ export default function Admin({ data, setData, saved, dirty, pending, siteNewer,
         </nav>
 
         <section className="cat-detail">
-          {!sel ? (
+          {allSel ? (
+            <div className="all-detail">
+              <div className="cat-settings">
+                <div className="field-label grow">
+                  분류 이름
+                  <p className="all-name">
+                    <Lock size={18} aria-hidden="true" /> 전체 노래
+                  </p>
+                </div>
+                <div className="field-label">
+                  기본 문제 수
+                  <Stepper value={data.allQuestionCount} onChange={(v) => setData((d) => ({ ...d, allQuestionCount: v }))} />
+                </div>
+              </div>
+              <p className="muted">
+                모든 분류의 노래를 합쳐서 내는 분류예요. 다른 분류에 노래를 넣으면 여기도 자동으로 늘어나요. 같은 영상·같은 시작 시각의
+                노래가 여러 분류에 있으면 한 번만 나와요.
+              </p>
+              <p className="muted small">
+                지금 노래 {all.songs.length}곡 · 이름을 바꾸거나 지울 수 없고, 기본 문제 수만 정할 수 있어요. 게임 전에 몇 곡 할지 다시 고를 수
+                있어요.
+              </p>
+            </div>
+          ) : !sel ? (
             <p className="empty">분류가 없어요. [분류 추가]를 눌러 주세요.</p>
           ) : (
             <>
@@ -282,7 +318,7 @@ export default function Admin({ data, setData, saved, dirty, pending, siteNewer,
                   <input className="field" value={sel.name} maxLength={30} onChange={(e) => updateCat(sel.id, { name: e.target.value })} />
                 </label>
                 <div className="field-label">
-                  이번 판 문제 수
+                  기본 문제 수
                   <Stepper value={sel.questionCount} onChange={(v) => updateCat(sel.id, { questionCount: v })} />
                 </div>
                 <button
@@ -308,8 +344,7 @@ export default function Admin({ data, setData, saved, dirty, pending, siteNewer,
               </div>
               <div className="cat-meta-row">
                 <p className="muted small">
-                  게임에 쓸 수 있는 노래 {playableSongs(sel).length}곡 · 이번 판은 {Math.min(sel.questionCount, playableSongs(sel).length)}문제
-                  {sel.questionCount > playableSongs(sel).length && ' (노래 수만큼만 나와요)'}
+                  게임에 쓸 수 있는 노래 {playableSongs(sel).length}곡 · 게임 전에 몇 곡 할지 고를 때 기본 문제 수가 먼저 선택돼 있어요.
                 </p>
                 <CheckAll songs={sel.songs} key={sel.id} />
               </div>
@@ -570,11 +605,12 @@ function SongItem({ song, open, onToggle, onChange, onPreview, onDelete }) {
               />
               <TimeField label="시작 시각" value={song.quiz.start} allowEmpty={false} onCommit={(v) => setQuiz({ start: v ?? 0 })} onPreview={quiz && (() => onPreview({ id: quiz.id, t: song.quiz.start, label: '맞출 노래 · 시작' }))} />
             </div>
+            {singOwn && quiz && singOwn.id !== quiz.id && <OrigTimes song={song} quiz={quiz} setQuiz={setQuiz} onPreview={onPreview} />}
           </fieldset>
 
           <fieldset className="form-group">
             <legend>
-              <Mic size={18} aria-hidden="true" /> 부를 노래
+              <Mic size={18} aria-hidden="true" /> 부를 노래 (노래방 MR)
             </legend>
             <div className="form-row">
               <UrlField
@@ -614,6 +650,46 @@ function SongItem({ song, open, onToggle, onChange, onPreview, onDelete }) {
         </div>
       )}
     </li>
+  )
+}
+
+// 음원으로 부를 때 구간: 기본은 노래방 MR과 같은 시각, 다를 때만 따로
+function OrigTimes({ song, quiz, setQuiz, onPreview }) {
+  const has = ['intro', 'chorus', 'chorus2'].some((k) => song.quiz[k] != null)
+  const [own, setOwn] = useState(has)
+  return (
+    <div className="orig-times">
+      <label className="check-line">
+        <input
+          type="checkbox"
+          checked={own}
+          onChange={(e) => {
+            setOwn(e.target.checked)
+            if (!e.target.checked) setQuiz({ intro: null, chorus: null, chorus2: null })
+          }}
+        />
+        음원은 도입·후렴 시각이 노래방 MR과 달라요
+      </label>
+      {!own ? (
+        <p className="muted small form-sub">부르기 화면에서 [음원]을 골라도 아래 부를 노래(노래방 MR)의 도입·후렴 시각을 그대로 써요.</p>
+      ) : (
+        <div className="form-row">
+          {[
+            ['intro', '도입'],
+            ['chorus', '후렴'],
+            ['chorus2', '2절 후렴'],
+          ].map(([key, name]) => (
+            <TimeField
+              key={key}
+              label={`음원 ${name}`}
+              value={song.quiz[key] ?? song.sing[key]}
+              onCommit={(v) => setQuiz({ [key]: v })}
+              onPreview={(song.quiz[key] ?? song.sing[key]) != null && (() => onPreview({ id: quiz.id, t: song.quiz[key] ?? song.sing[key], label: `음원 · ${name}` }))}
+            />
+          ))}
+        </div>
+      )}
+    </div>
   )
 }
 

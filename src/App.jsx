@@ -152,8 +152,10 @@ export default function App() {
     return acc
   }, {})
 
-  const startCategory = (cat) => {
-    const songs = shuffle(playableSongs(cat)).slice(0, Math.min(cat.questionCount, playableSongs(cat).length))
+  // n곡을 무작위로 (n이 곡 수와 같으면 전체를 섞어서)
+  const startCategory = (cat, n) => {
+    const pool = playableSongs(cat)
+    const songs = shuffle(pool).slice(0, Math.min(n || cat.questionCount, pool.length))
     setGame({ category: { id: cat.id, name: cat.name }, queue: songs, index: 0 })
     setRounds((r) => [...r, { categoryId: cat.id, name: cat.name, scores: {} }])
     setScreen('quiz')
@@ -167,8 +169,9 @@ export default function App() {
     }
   }
 
-  const award = (friendIds, winner = winnerId) => {
-    const add = { [winner]: 2 }
+  // 맞히고 노래까지 부르면 3점, 맞히기만 하면 2점, 함께 부른 친구는 1점씩
+  const award = (friendIds, winner = winnerId, base = 3) => {
+    const add = { [winner]: base }
     for (const f of friendIds) add[f] = (add[f] || 0) + 1
     setRounds((rs) => {
       const last = rs[rs.length - 1]
@@ -177,7 +180,7 @@ export default function App() {
       return [...rs.slice(0, -1), { ...last, scores }]
     })
     const name = (id) => players.find((p) => p.id === id)?.name
-    notify([`+2 ${name(winner)}`, ...friendIds.map((f) => `+1 ${name(f)}`)].join(', '))
+    notify([`+${base} ${name(winner)}`, ...friendIds.map((f) => `+1 ${name(f)}`)].join(', '))
     nextQuestion()
   }
 
@@ -218,7 +221,7 @@ export default function App() {
     view = (
       <CategoryPick
         onHome={requestHome}
-        categories={data.categories}
+        data={data}
         players={players}
         playedIds={rounds.map((r) => r.categoryId)}
         onPick={startCategory}
@@ -240,8 +243,9 @@ export default function App() {
           setWinnerId(id)
           setScreen('sing')
         }}
+        onNoSing={(id) => award([], id, 2)}
         onReveal={nextQuestion}
-        onSkipCorrect={(id) => award([], id)}
+        onSkipCorrect={(id) => award([], id, 2)}
       />
     )
   else if (screen === 'sing' && song)
@@ -253,7 +257,8 @@ export default function App() {
         winner={players.find((p) => p.id === winnerId)}
         players={players}
         isLast={game.index + 1 >= game.queue.length}
-        onDone={award}
+        onDone={(friends) => award(friends, winnerId, 3)}
+        onNoSing={() => award([], winnerId, 2)}
       />
     )
   else if (screen === 'results' && round)
