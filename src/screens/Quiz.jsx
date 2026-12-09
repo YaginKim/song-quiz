@@ -26,7 +26,7 @@ import { checkAnswer } from '../lib/answer.js'
 
 const SLICE = 5
 
-export default function Quiz({ onHome, category, song, index, total, players, roundScores, totals, showTotals, onCorrect, onNoSing, onReveal, onSkipCorrect }) {
+export default function Quiz({ onHome, category, song, index, total, players, roundScores, totals, showTotals, onCorrect, onNoSing, onReveal }) {
   const hostRef = useRef(null)
   const { playerRef, ready, state, error } = useYouTubePlayer(hostRef)
   const video = parseYouTube(song.quiz.url)
@@ -305,12 +305,12 @@ export default function Quiz({ onHome, category, song, index, total, players, ro
         </div>
       </Modal>
 
-      {/* 맞은 걸로 치고 넘어가기: 이름만 고르면 +2점 */}
+      {/* 맞은 걸로 치고 넘어가기: 이름을 고르면 정답으로 치고, 부를지 고르기 */}
       <Modal open={step === 'skip'} onClose={() => setStep(null)} label="맞은 걸로 치고 넘어가기" className="modal-wide">
         <div className="modal-head">
           <div>
             <h2 className="modal-title">누가 맞혔나요?</h2>
-            <p className="modal-body">이름을 누르면 +2점을 주고 바로 다음 문제로 넘어가요.</p>
+            <p className="modal-body">이름을 누르면 정답으로 치고, 노래를 부를지(+3점) 안 부를지(+2점) 골라요.</p>
           </div>
           <button type="button" className="btn btn-secondary" onClick={() => setStep(null)}>
             취소
@@ -318,7 +318,15 @@ export default function Quiz({ onHome, category, song, index, total, players, ro
         </div>
         <div className="who-grid" data-n={players.length}>
           {players.map((p) => (
-            <button key={p.id} type="button" className="btn who-btn" onClick={() => onSkipCorrect(p.id)}>
+            <button
+              key={p.id}
+              type="button"
+              className="btn who-btn"
+              onClick={() => {
+                setWho(p.id)
+                setStep('correct')
+              }}
+            >
               <span className="who-name">{p.name}</span>
               {p.chant && <span className="who-chant">“{p.chant}”</span>}
             </button>

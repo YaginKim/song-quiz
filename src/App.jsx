@@ -245,7 +245,6 @@ export default function App() {
         }}
         onNoSing={(id) => award([], id, 2)}
         onReveal={nextQuestion}
-        onSkipCorrect={(id) => award([], id, 2)}
       />
     )
   else if (screen === 'sing' && song)

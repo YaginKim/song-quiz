@@ -33,7 +33,7 @@ Built for one teacher and one shared screen, not for phones-in-hands quiz apps: 
 - Categories (default: 탑골공원 / 노래방 순위 / K-POP) added, renamed, deleted and reordered by the admin; each has a per-round question count (default 10).
 - A song is a pair: the clip to guess (URL + start second) and the song to sing (URL, falls back to the quiz URL, + intro / chorus / 2nd chorus seconds).
 - Storage: the site's `public/songs.json` is the single source of truth so every device sees the same list. Admin edits autosave to localStorage as an unpublished draft; [사이트에 올리기] commits songs.json through the GitHub contents API with a fine-grained token kept only on that device, and Pages redeploys. Backup export/import stays as a safety net.
-- Scoring: after a correct answer the guesser chooses to sing (+3) or skip singing (+2); each sing-along friend +1. "맞은 걸로 치고 넘어가기" gives +2. Before a round the players pick how many songs (10, 15, 20 … or all); a virtual [전체 노래] category merges every category (deduped by video + start time) and only its default count is set in admin.
+- Scoring: after a correct answer the guesser chooses to sing (+3) or skip singing (+2); each sing-along friend +1. "맞은 걸로 치고 넘어가기" picks the guesser, then asks the same sing (+3) / no sing (+2) question. Before a round the players pick how many songs (10, 15, 20 … or all); a virtual [전체 노래] category merges every category (deduped by video + start time) and only its default count is set in admin.
 
 ## Brand Commitments
 
