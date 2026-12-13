@@ -1,6 +1,28 @@
 {
   "version": 1,
-  "updatedAt": 1796845504001,
+  "updatedAt": 1797192650940,
+  "quizzes": [
+    {
+      "id": "q-idol",
+      "name": "아이돌 로고 퀴즈",
+      "url": "https://youtu.be/3cV4PPBRIqM",
+      "first": 5,
+      "every": 5,
+      "reveal": 3,
+      "count": 100,
+      "fixes": {}
+    },
+    {
+      "id": "q-brand",
+      "name": "브랜드 로고 퀴즈",
+      "url": "https://youtu.be/xtLn3tGih20",
+      "first": 5,
+      "every": 5.5,
+      "reveal": 3,
+      "count": 100,
+      "fixes": {}
+    }
+  ],
   "categories": [
     {
       "id": "c1",

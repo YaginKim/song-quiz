@@ -4,6 +4,7 @@ import { TopBar } from '../components/ui.jsx'
 import { useYouTubePlayer, YT_STATE, errorMessage } from '../lib/useYouTube.js'
 import { parseYouTube, appUrl, opensInApp } from '../lib/youtube.js'
 import { reportEmbedError } from '../lib/embed.js'
+import { quizTimes } from '../lib/storage.js'
 
 // 다른 퀴즈: 유튜브 퀴즈 영상에서 고른 문제 구간만 틀어 준다
 // 한 문제 = [문제 시작, +정답 나오는 때) 문제 구간 → [그 뒤, +문제 길이) 정답 구간
@@ -16,9 +17,7 @@ export default function VideoQuiz({ onHome, quiz, queue, onDone }) {
   const endRef = useRef(null) // { to, next }
 
   const n = queue[index]
-  const qStart = quiz.first + n * quiz.every
-  const ansStart = qStart + quiz.reveal
-  const qEnd = qStart + quiz.every
+  const { start: qStart, answer: ansStart, end: qEnd } = quizTimes(quiz, n + 1)
   const last = index + 1 >= queue.length
 
   // 문제가 바뀌면 그 문제의 시작 화면을 띄워 둔다
@@ -92,7 +91,7 @@ export default function VideoQuiz({ onHome, quiz, queue, onDone }) {
                 <ExternalLink size={32} aria-hidden="true" />
                 <p>{errorMessage(error)}</p>
                 {video && (
-                  <a className="btn btn-primary" href={appUrl(video.id, qStart)} {...(opensInApp() ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
+                  <a className="btn btn-primary" href={appUrl(video.id, Math.floor(qStart))} {...(opensInApp() ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
                     {opensInApp() ? '유튜브 앱으로 보기' : '유튜브로 보기'}
                   </a>
                 )}

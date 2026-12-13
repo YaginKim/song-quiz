@@ -14,3 +14,11 @@ export function parseTime(text) {
   if (m && Number(m[2]) < 60) return Number(m[1]) * 60 + Number(m[2])
   return undefined
 }
+
+// 0.1초까지: 65.5 → "1:05.5"
+export function formatTimeDec(sec) {
+  const base = formatTime(sec)
+  if (!base) return base
+  const d = Math.round((Number(sec) % 1) * 10)
+  return d ? `${base}.${d}` : base
+}

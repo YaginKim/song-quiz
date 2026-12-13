@@ -31,8 +31,8 @@ import { getToken, setToken, fetchSite, TOKEN_PAGE } from '../lib/sync.js'
 import { useYouTubePlayer } from '../lib/useYouTube.js'
 import { parseYouTube } from '../lib/youtube.js'
 import { checkEmbed, useEmbedStatus, getEmbedStatus } from '../lib/embed.js'
-import { formatTime, parseTime } from '../lib/time.js'
-import { emptySong, exportFile, sanitize, uid, playableSongs, allSongsCategory, ALL_ID, quizReady } from '../lib/storage.js'
+import { formatTime, formatTimeDec, parseTime } from '../lib/time.js'
+import { emptySong, exportFile, sanitize, uid, playableSongs, allSongsCategory, ALL_ID, quizReady, quizTimes } from '../lib/storage.js'
 
 export default function Admin({ data, setData, saved, dirty, pending, siteNewer, onHome, onPublish, onLoadSite, notify }) {
   const [selId, setSelId] = useState(data.categories[0]?.id ?? null)
@@ -698,13 +698,28 @@ function SongItem({ song, open, onToggle, onChange, onPreview, onDelete }) {
   )
 }
 
-// 다른 퀴즈(유튜브 퀴즈 영상) 설정: 문제가 일정한 간격으로 나오는 영상
+// 다른 퀴즈(유튜브 퀴즈 영상) 설정: 기본 간격 + 어긋난 문제만 직접 맞춰 고정
 function QuizDetail({ quiz, onChange, onPreview, onDelete }) {
   const video = parseYouTube(quiz.url)
   const ready = quizReady(quiz)
   const [n, setN] = useState(1)
-  const qStart = (k) => (quiz.first ?? 0) + (k - 1) * (quiz.every ?? 0)
-  const end = ready ? quiz.first + quiz.count * quiz.every : null
+  const fixes = quiz.fixes || {}
+  const fixedNums = Object.keys(fixes)
+    .map(Number)
+    .sort((a, b) => a - b)
+  const times = quizTimes(quiz, n)
+  const end = ready ? quizTimes(quiz, quiz.count).end : null
+  const setFix = (k, t) => onChange({ fixes: { ...fixes, [k]: Math.max(0, Math.round(t * 10) / 10) } })
+  const clearFix = (k) => {
+    const next = { ...fixes }
+    delete next[k]
+    onChange({ fixes: next })
+  }
+  const nudge = (d) => {
+    const t = times.start + d
+    setFix(n, t)
+    onPreview({ id: video.id, t, label: `${n}번 문제` })
+  }
   return (
     <div className="quiz-detail">
       <div className="cat-settings">
@@ -734,7 +749,7 @@ function QuizDetail({ quiz, onChange, onPreview, onDelete }) {
           <Shapes size={18} aria-hidden="true" /> 문제 시각
         </legend>
         <p className="muted small form-sub">
-          영상을 보면서 첫 문제가 나오는 시각, 한 문제가 끝나고 다음 문제가 나올 때까지의 길이, 문제가 나오고 정답이 보일 때까지의 시간, 전체
+          첫 문제가 나오는 시각, 한 문제가 나오고 다음 문제가 나올 때까지의 길이(5.5처럼 소수도 돼요), 문제가 나오고 정답이 보일 때까지의 시간, 전체
           문제 수를 넣어 주세요. 다 넣으면 게임에서 문제를 무작위로 골라 내고, 비어 있으면 유튜브로 열려요.
         </p>
         <div className="form-row">
@@ -744,45 +759,66 @@ function QuizDetail({ quiz, onChange, onPreview, onDelete }) {
             onCommit={(v) => onChange({ first: v })}
             onPreview={video && quiz.first != null && (() => onPreview({ id: video.id, t: quiz.first, label: '첫 문제' }))}
           />
-          <SecField label="문제 하나 길이" value={quiz.every} onChange={(v) => onChange({ every: v })} />
-          <SecField label="정답이 나오는 때" hint="문제 시작 후" value={quiz.reveal} onChange={(v) => onChange({ reveal: v })} />
+          <SecField label="문제 하나 길이" decimal value={quiz.every} onChange={(v) => onChange({ every: v })} />
+          <SecField label="정답이 나오는 때" hint="문제 시작 후" decimal value={quiz.reveal} onChange={(v) => onChange({ reveal: v })} />
           <SecField label="전체 문제 수" unit="문제" value={quiz.count} onChange={(v) => onChange({ count: v })} />
         </div>
         {quiz.every > 0 && quiz.reveal >= quiz.every && <p className="field-error">정답이 나오는 때는 문제 하나 길이보다 짧아야 해요.</p>}
         {ready ? (
           <p className="text-ok small">
-            준비됐어요. 마지막 문제는 {formatTime(end)}에 끝나요. 영상 길이와 맞는지 확인해 주세요.
+            준비됐어요. 마지막 문제는 {formatTimeDec(end)}쯤 끝나요. 영상 길이와 맞는지 확인해 주세요.
           </p>
         ) : (
           <p className="muted small">아직 비어 있는 칸이 있어서 게임에서는 유튜브로 열려요.</p>
         )}
         {video && quiz.first != null && quiz.every > 0 && (
-          <div className="quiz-preview">
-            <label className="field-label">
-              확인할 문제
-              <input
-                className="field stepper-input"
-                inputMode="numeric"
-                value={n}
-                onChange={(e) => {
-                  const v = parseInt(e.target.value.replace(/\D/g, ''), 10)
-                  setN(Number.isNaN(v) ? 1 : Math.max(1, Math.min(quiz.count || 999, v)))
-                }}
-              />
-            </label>
-            <button type="button" className="btn btn-secondary btn-sm" onClick={() => onPreview({ id: video.id, t: qStart(n), label: `${n}번 문제` })}>
-              <Headphones size={18} aria-hidden="true" />
-              {n}번 문제 미리 보기 ({formatTime(qStart(n))})
-            </button>
-            {quiz.reveal > 0 && (
-              <button
-                type="button"
-                className="btn btn-ghost btn-sm"
-                onClick={() => onPreview({ id: video.id, t: qStart(n) + quiz.reveal, label: `${n}번 정답` })}
-              >
-                정답 부분 ({formatTime(qStart(n) + quiz.reveal)})
+          <div className="quiz-check">
+            <div className="quiz-preview">
+              <label className="field-label">
+                확인할 문제
+                <input
+                  className="field stepper-input"
+                  inputMode="numeric"
+                  value={n}
+                  onChange={(e) => {
+                    const v = parseInt(e.target.value.replace(/\D/g, ''), 10)
+                    setN(Number.isNaN(v) ? 1 : Math.max(1, Math.min(quiz.count || 999, v)))
+                  }}
+                />
+              </label>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => onPreview({ id: video.id, t: times.start, label: `${n}번 문제` })}>
+                <Headphones size={18} aria-hidden="true" />
+                {n}번 문제 미리 보기 ({formatTimeDec(times.start)})
               </button>
-            )}
+              {quiz.reveal > 0 && (
+                <button type="button" className="btn btn-ghost btn-sm" onClick={() => onPreview({ id: video.id, t: times.answer, label: `${n}번 정답` })}>
+                  정답 부분 ({formatTimeDec(times.answer)})
+                </button>
+              )}
+            </div>
+            <div className="quiz-fix">
+              <span className="small">
+                {n}번 문제 시작이 어긋나면 맞춰 주세요{fixes[n] != null ? ' · 고정됨' : ''}
+              </span>
+              <div className="quiz-fix-btns">
+                <button type="button" className="btn btn-secondary btn-sm" onClick={() => nudge(-0.5)}>
+                  0.5초 앞으로
+                </button>
+                <button type="button" className="btn btn-secondary btn-sm" onClick={() => nudge(0.5)}>
+                  0.5초 뒤로
+                </button>
+                {fixes[n] != null && n !== 1 && (
+                  <button type="button" className="btn btn-ghost btn-sm" onClick={() => clearFix(n)}>
+                    고정 풀기
+                  </button>
+                )}
+              </div>
+              <p className="muted small">
+                고정한 문제끼리는 그 사이 문제들의 시각을 고르게 나눠서 맞춰요. 간격이 들쭉날쭉한 영상은 25번, 50번, 75번, 100번처럼 몇 문제만 맞춰
+                두면 돼요.
+                {fixedNums.length > 0 && ` 고정한 문제: ${fixedNums.map((k) => `${k}번`).join(', ')}`}
+              </p>
+            </div>
           </div>
         )}
       </fieldset>
@@ -790,7 +826,12 @@ function QuizDetail({ quiz, onChange, onPreview, onDelete }) {
   )
 }
 
-function SecField({ label, value, onChange, unit = '초', hint }) {
+function SecField({ label, value, onChange, unit = '초', hint, decimal = false }) {
+  const [text, setText] = useState(value == null ? '' : String(value))
+  // 바깥에서 값이 바뀌면(다른 퀴즈 고름 등) 칸도 따라간다
+  useEffect(() => {
+    setText((t) => (parseFloat(t) === value || (t === '' && value == null) ? t : value == null ? '' : String(value)))
+  }, [value])
   return (
     <label className="field-label sec-field">
       <span>
@@ -800,11 +841,13 @@ function SecField({ label, value, onChange, unit = '초', hint }) {
       <span className="sec-input">
         <input
           className="field"
-          inputMode="numeric"
-          value={value ?? ''}
+          inputMode={decimal ? 'decimal' : 'numeric'}
+          value={text}
           placeholder="-"
           onChange={(e) => {
-            const v = parseInt(e.target.value.replace(/\D/g, ''), 10)
+            const raw = decimal ? e.target.value.replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1') : e.target.value.replace(/\D/g, '')
+            setText(raw)
+            const v = decimal ? Math.round(parseFloat(raw) * 10) / 10 : parseInt(raw, 10)
             onChange(Number.isNaN(v) ? null : v)
           }}
         />
@@ -1113,7 +1156,7 @@ function PreviewPlayer({ preview, onClose }) {
     <div className="preview" role="region" aria-label="미리 듣기">
       <div className="preview-head">
         <span>
-          {preview.label} · {formatTime(preview.t || 0)}
+          {preview.label} · {formatTimeDec(preview.t || 0)}
         </span>
         <button type="button" className="btn-mini" onClick={onClose} aria-label="미리 듣기 닫기">
           <X size={20} aria-hidden="true" />

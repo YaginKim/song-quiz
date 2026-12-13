@@ -12,6 +12,8 @@ const list = (v) =>
     .filter((x, i, a) => x && a.indexOf(x) === i)
 
 const num = (v) => (v === null || v === undefined || v === '' || Number.isNaN(Number(v)) ? null : Math.max(0, Math.floor(Number(v))))
+// 0.1초 단위까지 쓰는 시각(다른 퀴즈 간격 5.5초 등)
+const dec = (v) => (v === null || v === undefined || v === '' || Number.isNaN(Number(v)) ? null : Math.max(0, Math.round(Number(v) * 10) / 10))
 
 export function emptySong() {
   return {
@@ -25,14 +27,63 @@ export function emptySong() {
   }
 }
 
-const DEFAULT_QUIZZES = [
-  { id: 'q-idol', name: '아이돌 로고 퀴즈', url: 'https://youtu.be/3cV4PPBRIqM' },
-  { id: 'q-brand', name: '브랜드 로고 퀴즈', url: 'https://youtu.be/xtLn3tGih20' },
+export const DEFAULT_QUIZZES = [
+  { id: 'q-idol', name: '아이돌 로고 퀴즈', url: 'https://youtu.be/3cV4PPBRIqM', first: 5, every: 5, reveal: 3, count: 100 },
+  { id: 'q-brand', name: '브랜드 로고 퀴즈', url: 'https://youtu.be/xtLn3tGih20', first: 5, every: 5.5, reveal: 3, count: 100 },
 ]
 
 // 시각이 다 들어 있어야 사이트 안에서 문제를 낼 수 있다
 export const quizReady = (q) =>
   !!parseYouTube(q.url) && q.first != null && q.every > 0 && q.reveal > 0 && q.reveal < q.every && q.count > 0
+
+// n번 문제(1부터)가 시작하는 시각: 관리자가 고정한 문제 시각(fixes)이 있으면 그 사이를 고르게 나눈다
+export function quizStart(q, n) {
+  const pts = [[1, q.first ?? 0]]
+  for (const [k, t] of Object.entries(q.fixes || {})) {
+    const i = Number(k)
+    if (i === 1) pts[0] = [1, t]
+    else pts.push([i, t])
+  }
+  pts.sort((a, b) => a[0] - b[0])
+  let lo = pts[0]
+  let hi = null
+  for (const p of pts) {
+    if (p[0] <= n) lo = p
+    else {
+      hi = p
+      break
+    }
+  }
+  if (lo[0] === n) return lo[1]
+  if (hi) return lo[1] + ((n - lo[0]) * (hi[1] - lo[1])) / (hi[0] - lo[0])
+  return lo[1] + (n - lo[0]) * (q.every ?? 0)
+}
+
+// n번 문제의 구간: 문제 시작 → 정답 → 다음 문제 시작
+export function quizTimes(q, n) {
+  const start = quizStart(q, n)
+  const end = Math.max(start + 1, quizStart(q, n + 1))
+  const answer = Math.min(start + (q.reveal ?? 0), end - 0.5)
+  return { start, answer, end }
+}
+
+// 기본 퀴즈인데 시각이 하나도 없으면(예전에 저장된 목록) 기본 시각을 채운다
+const withDefaultTimes = (q) => {
+  const def = DEFAULT_QUIZZES.find((d) => d.id === q?.id)
+  if (!def || ['first', 'every', 'reveal', 'count'].some((k) => q[k] != null && q[k] !== '')) return q
+  return { ...q, first: def.first, every: def.every, reveal: def.reveal, count: def.count }
+}
+
+const fixesOf = (v, count) => {
+  const out = {}
+  if (v && typeof v === 'object')
+    for (const [k, t] of Object.entries(v)) {
+      const i = parseInt(k, 10)
+      const s = dec(t)
+      if (i >= 1 && (!count || i <= count) && s != null) out[i] = s
+    }
+  return out
+}
 
 // 다른 퀴즈 문제 수: 20, 30, 50, 100 중 문제 수보다 적은 것 + 전체
 export function quizCountOptions(total) {
@@ -48,14 +99,15 @@ export function sanitize(data) {
     updatedAt: num(data.updatedAt) ?? 0,
     allQuestionCount: Math.max(1, num(data.allQuestionCount) || 10), // [전체 노래]의 기본 문제 수
     // 다른 퀴즈(유튜브 로고 퀴즈 영상 등): 영상 속 문제 구간을 무작위로 출제
-    quizzes: (Array.isArray(data.quizzes) ? data.quizzes : DEFAULT_QUIZZES).map((q, i) => ({
+    quizzes: (Array.isArray(data.quizzes) ? data.quizzes : DEFAULT_QUIZZES).map(withDefaultTimes).map((q, i) => ({
       id: String(q.id || uid('q')),
       name: String(q.name || `퀴즈 ${i + 1}`).slice(0, 30),
       url: String(q.url || ''),
-      first: num(q.first), // 첫 문제가 시작하는 시각(초)
-      every: num(q.every), // 문제 하나의 길이(초): 다음 문제까지
-      reveal: num(q.reveal), // 문제 시작 후 정답이 나오는 때(초)
+      first: dec(q.first), // 첫 문제가 시작하는 시각(초)
+      every: dec(q.every), // 문제 하나의 길이(초): 다음 문제까지
+      reveal: dec(q.reveal), // 문제 시작 후 정답이 나오는 때(초)
       count: num(q.count), // 영상 속 문제 수
+      fixes: fixesOf(q.fixes, num(q.count)), // 관리자가 직접 맞춘 문제 시각 { 문제 번호: 초 }
     })),
     categories: data.categories.map((c, i) => ({
       id: String(c.id || uid('c')),

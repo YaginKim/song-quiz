@@ -2789,3 +2789,24 @@ a.cat-btn[aria-disabled='true'] {
   gap: 10px;
   margin-top: 6px;
 }
+
+/* 다른 퀴즈: 어긋난 문제 시각 맞추기 */
+.quiz-check {
+  display: grid;
+  gap: 12px;
+}
+.quiz-fix {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: color-mix(in oklab, currentColor 5%, transparent);
+}
+.quiz-fix-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.quiz-fix p {
+  margin: 0;
+}
