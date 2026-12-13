@@ -25,12 +25,38 @@ export function emptySong() {
   }
 }
 
+const DEFAULT_QUIZZES = [
+  { id: 'q-idol', name: '아이돌 로고 퀴즈', url: 'https://youtu.be/3cV4PPBRIqM' },
+  { id: 'q-brand', name: '브랜드 로고 퀴즈', url: 'https://youtu.be/xtLn3tGih20' },
+]
+
+// 시각이 다 들어 있어야 사이트 안에서 문제를 낼 수 있다
+export const quizReady = (q) =>
+  !!parseYouTube(q.url) && q.first != null && q.every > 0 && q.reveal > 0 && q.reveal < q.every && q.count > 0
+
+// 다른 퀴즈 문제 수: 20, 30, 50, 100 중 문제 수보다 적은 것 + 전체
+export function quizCountOptions(total) {
+  const list = [20, 30, 50, 100].filter((k) => k < total)
+  if (total > 0) list.push(total)
+  return list
+}
+
 export function sanitize(data) {
   if (!data || !Array.isArray(data.categories)) throw new Error('형식이 맞지 않아요')
   return {
     version: 1,
     updatedAt: num(data.updatedAt) ?? 0,
     allQuestionCount: Math.max(1, num(data.allQuestionCount) || 10), // [전체 노래]의 기본 문제 수
+    // 다른 퀴즈(유튜브 로고 퀴즈 영상 등): 영상 속 문제 구간을 무작위로 출제
+    quizzes: (Array.isArray(data.quizzes) ? data.quizzes : DEFAULT_QUIZZES).map((q, i) => ({
+      id: String(q.id || uid('q')),
+      name: String(q.name || `퀴즈 ${i + 1}`).slice(0, 30),
+      url: String(q.url || ''),
+      first: num(q.first), // 첫 문제가 시작하는 시각(초)
+      every: num(q.every), // 문제 하나의 길이(초): 다음 문제까지
+      reveal: num(q.reveal), // 문제 시작 후 정답이 나오는 때(초)
+      count: num(q.count), // 영상 속 문제 수
+    })),
     categories: data.categories.map((c, i) => ({
       id: String(c.id || uid('c')),
       name: String(c.name || `분류 ${i + 1}`).slice(0, 30),

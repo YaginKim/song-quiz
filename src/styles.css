@@ -2700,3 +2700,92 @@ a {
     min-height: 48px;
   }
 }
+
+/* ───────── 다른 퀴즈 ───────── */
+.cat-icon {
+  color: var(--primary);
+}
+a.cat-btn {
+  text-decoration: none;
+  color: var(--text);
+}
+a.cat-btn[aria-disabled='true'] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.extras-note {
+  margin-top: clamp(10px, 2vh, 18px);
+  text-align: center;
+  font-size: 15px;
+  word-break: keep-all;
+}
+.vquiz-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding: var(--pad);
+}
+.vquiz-frame {
+  flex: 1;
+  min-height: 0;
+}
+.vquiz-controls {
+  flex: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.vquiz-state {
+  flex: 1 1 260px;
+  font-size: clamp(17px, 2.6vh, 20px);
+  font-weight: 700;
+  word-break: keep-all;
+}
+.vquiz-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vquiz-skip {
+  color: var(--muted);
+}
+@media (max-height: 480px) {
+  .vquiz-state {
+    font-size: 15px;
+    flex-basis: 180px;
+  }
+  .vquiz-buttons .btn-lg {
+    min-height: 48px;
+  }
+}
+
+.quiz-list-title {
+  margin-top: 10px;
+}
+.quiz-detail {
+  display: grid;
+  gap: 14px;
+  max-width: 900px;
+}
+.sec-field {
+  width: 170px;
+}
+.sec-input {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sec-input .field {
+  width: 100px;
+}
+.quiz-preview {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}

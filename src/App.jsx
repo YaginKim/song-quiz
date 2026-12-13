@@ -8,6 +8,8 @@ import Quiz from './screens/Quiz.jsx'
 import Sing from './screens/Sing.jsx'
 import Results from './screens/Results.jsx'
 import Admin from './screens/Admin.jsx'
+import Extras from './screens/Extras.jsx'
+import VideoQuiz from './screens/VideoQuiz.jsx'
 import { ConfirmDialog, Toast } from './components/ui.jsx'
 import { FALLBACK, loadLocal, saveLocal, playableSongs, shuffle } from './lib/storage.js'
 import { fetchSite, loadMeta, saveMeta, sameList, publish } from './lib/sync.js'
@@ -41,6 +43,8 @@ export default function App() {
   const [game, setGame] = useState(resume?.game ?? null) // { category: { id, name }, queue, index }
   const [winnerId, setWinnerId] = useState(resume?.winnerId ?? null)
   const [askHome, setAskHome] = useState(false)
+  const [vq, setVq] = useState(null) // 다른 퀴즈 진행: { quiz, queue }
+  const [vqDone, setVqDone] = useState([])
   const [toast, setToast] = useState(null)
   const toastTimer = useRef(null)
 
@@ -143,6 +147,7 @@ export default function App() {
     setScreen('home')
     setGame(null)
     setRounds([])
+    setVq(null)
     setAskHome(false)
   }
   const requestHome = () => (IN_GAME.includes(screen) ? setAskHome(true) : goHome())
@@ -190,7 +195,36 @@ export default function App() {
   const song = game?.queue[game.index]
 
   let view = null
-  if (screen === 'home') view = <Home onStart={() => setScreen('tutorial')} onAdmin={() => setScreen('admin')} />
+  if (screen === 'home')
+    view = <Home onStart={() => setScreen('tutorial')} onExtras={() => setScreen('extras')} onAdmin={() => setScreen('admin')} />
+  else if (screen === 'extras')
+    view = (
+      <Extras
+        onHome={goHome}
+        quizzes={data.quizzes}
+        doneIds={vqDone}
+        onStart={(quiz, n) => {
+          const order = shuffle(Array.from({ length: quiz.count }, (_, i) => i)).slice(0, n)
+          setVq({ quiz, queue: order })
+          setScreen('vquiz')
+        }}
+      />
+    )
+  else if (screen === 'vquiz' && vq)
+    view = (
+      <VideoQuiz
+        key={vq.queue.join(',')}
+        onHome={() => setAskHome(true)}
+        quiz={vq.quiz}
+        queue={vq.queue}
+        onDone={() => {
+          setVqDone((d) => [...new Set([...d, vq.quiz.id])])
+          setVq(null)
+          setScreen('extras')
+          notify(`${vq.quiz.name} 끝!`)
+        }}
+      />
+    )
   else if (screen === 'tutorial') view = <Tutorial onHome={requestHome} onDone={() => setScreen('count')} />
   else if (screen === 'count')
     view = (

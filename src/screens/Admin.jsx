@@ -24,6 +24,7 @@ import {
   CircleHelp,
   Shuffle,
   Lock,
+  Shapes,
 } from 'lucide-react'
 import { TopBar, ConfirmDialog, Modal, YouTubeLink } from '../components/ui.jsx'
 import { getToken, setToken, fetchSite, TOKEN_PAGE } from '../lib/sync.js'
@@ -31,7 +32,7 @@ import { useYouTubePlayer } from '../lib/useYouTube.js'
 import { parseYouTube } from '../lib/youtube.js'
 import { checkEmbed, useEmbedStatus, getEmbedStatus } from '../lib/embed.js'
 import { formatTime, parseTime } from '../lib/time.js'
-import { emptySong, exportFile, sanitize, uid, playableSongs, allSongsCategory, ALL_ID } from '../lib/storage.js'
+import { emptySong, exportFile, sanitize, uid, playableSongs, allSongsCategory, ALL_ID, quizReady } from '../lib/storage.js'
 
 export default function Admin({ data, setData, saved, dirty, pending, siteNewer, onHome, onPublish, onLoadSite, notify }) {
   const [selId, setSelId] = useState(data.categories[0]?.id ?? null)
@@ -108,7 +109,14 @@ export default function Admin({ data, setData, saved, dirty, pending, siteNewer,
 
   const cats = data.categories
   const allSel = selId === ALL_ID
-  const sel = allSel ? null : cats.find((c) => c.id === selId) || cats[0] || null
+  const quizSel = data.quizzes.find((q) => `quiz:${q.id}` === selId) || null
+  const sel = allSel || quizSel ? null : cats.find((c) => c.id === selId) || cats[0] || null
+  const updateQuiz = (id, patch) => setData((d) => ({ ...d, quizzes: d.quizzes.map((q) => (q.id === id ? { ...q, ...patch } : q)) }))
+  const addQuiz = () => {
+    const id = uid('q')
+    setData((d) => ({ ...d, quizzes: [...d.quizzes, { id, name: `새 퀴즈 ${d.quizzes.length + 1}`, url: '', first: null, every: null, reveal: null, count: null }] }))
+    setSelId(`quiz:${id}`)
+  }
   const all = allSongsCategory(data)
 
   const updateCats = (fn) => setData((d) => ({ ...d, categories: fn(d.categories) }))
@@ -282,10 +290,47 @@ export default function Admin({ data, setData, saved, dirty, pending, siteNewer,
             <Plus size={18} aria-hidden="true" />
             분류 추가
           </button>
+
+          <h2 className="panel-title quiz-list-title">다른 퀴즈</h2>
+          <ul>
+            {data.quizzes.map((q) => {
+              const on = quizSel?.id === q.id
+              return (
+                <li key={q.id} className={`cat-item ${on ? 'is-on' : ''}`}>
+                  <button type="button" className="cat-pick" onClick={() => { setSelId(`quiz:${q.id}`); setOpenSong(null) }} aria-current={on}>
+                    <span className="cat-item-name">{q.name || '(이름 없음)'}</span>
+                    <span className="cat-item-count">{quizReady(q) ? `${q.count}문제` : '유튜브로'}</span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+          <button type="button" className="btn btn-secondary btn-sm cat-add" onClick={addQuiz}>
+            <Plus size={18} aria-hidden="true" />
+            퀴즈 추가
+          </button>
         </nav>
 
         <section className="cat-detail">
-          {allSel ? (
+          {quizSel ? (
+            <QuizDetail
+              key={quizSel.id}
+              quiz={quizSel}
+              onChange={(patch) => updateQuiz(quizSel.id, patch)}
+              onPreview={setPreview}
+              onDelete={() =>
+                setConfirm({
+                  title: `"${quizSel.name}" 퀴즈를 지울까요?`,
+                  confirmLabel: '지우기',
+                  danger: true,
+                  onConfirm: () => {
+                    setData((d) => ({ ...d, quizzes: d.quizzes.filter((q) => q.id !== quizSel.id) }))
+                    setSelId(cats[0]?.id ?? null)
+                  },
+                })
+              }
+            />
+          ) : allSel ? (
             <div className="all-detail">
               <div className="cat-settings">
                 <div className="field-label grow">
@@ -650,6 +695,122 @@ function SongItem({ song, open, onToggle, onChange, onPreview, onDelete }) {
         </div>
       )}
     </li>
+  )
+}
+
+// 다른 퀴즈(유튜브 퀴즈 영상) 설정: 문제가 일정한 간격으로 나오는 영상
+function QuizDetail({ quiz, onChange, onPreview, onDelete }) {
+  const video = parseYouTube(quiz.url)
+  const ready = quizReady(quiz)
+  const [n, setN] = useState(1)
+  const qStart = (k) => (quiz.first ?? 0) + (k - 1) * (quiz.every ?? 0)
+  const end = ready ? quiz.first + quiz.count * quiz.every : null
+  return (
+    <div className="quiz-detail">
+      <div className="cat-settings">
+        <label className="field-label grow">
+          퀴즈 이름
+          <input className="field" value={quiz.name} maxLength={30} onChange={(e) => onChange({ name: e.target.value })} />
+        </label>
+        <button type="button" className="btn btn-danger-ghost btn-sm" onClick={onDelete}>
+          <Trash2 size={18} aria-hidden="true" />
+          퀴즈 지우기
+        </button>
+      </div>
+      <label className="field-label">
+        유튜브 링크
+        <input
+          className={`field ${quiz.url && !video ? 'is-bad' : ''}`}
+          value={quiz.url}
+          inputMode="url"
+          autoComplete="off"
+          onChange={(e) => onChange({ url: e.target.value.trim() })}
+        />
+        {quiz.url && !video && <span className="field-error">유튜브 링크가 아니에요.</span>}
+      </label>
+
+      <fieldset className="form-group">
+        <legend>
+          <Shapes size={18} aria-hidden="true" /> 문제 시각
+        </legend>
+        <p className="muted small form-sub">
+          영상을 보면서 첫 문제가 나오는 시각, 한 문제가 끝나고 다음 문제가 나올 때까지의 길이, 문제가 나오고 정답이 보일 때까지의 시간, 전체
+          문제 수를 넣어 주세요. 다 넣으면 게임에서 문제를 무작위로 골라 내고, 비어 있으면 유튜브로 열려요.
+        </p>
+        <div className="form-row">
+          <TimeField
+            label="첫 문제 시각"
+            value={quiz.first}
+            onCommit={(v) => onChange({ first: v })}
+            onPreview={video && quiz.first != null && (() => onPreview({ id: video.id, t: quiz.first, label: '첫 문제' }))}
+          />
+          <SecField label="문제 하나 길이" value={quiz.every} onChange={(v) => onChange({ every: v })} />
+          <SecField label="정답이 나오는 때" hint="문제 시작 후" value={quiz.reveal} onChange={(v) => onChange({ reveal: v })} />
+          <SecField label="전체 문제 수" unit="문제" value={quiz.count} onChange={(v) => onChange({ count: v })} />
+        </div>
+        {quiz.every > 0 && quiz.reveal >= quiz.every && <p className="field-error">정답이 나오는 때는 문제 하나 길이보다 짧아야 해요.</p>}
+        {ready ? (
+          <p className="text-ok small">
+            준비됐어요. 마지막 문제는 {formatTime(end)}에 끝나요. 영상 길이와 맞는지 확인해 주세요.
+          </p>
+        ) : (
+          <p className="muted small">아직 비어 있는 칸이 있어서 게임에서는 유튜브로 열려요.</p>
+        )}
+        {video && quiz.first != null && quiz.every > 0 && (
+          <div className="quiz-preview">
+            <label className="field-label">
+              확인할 문제
+              <input
+                className="field stepper-input"
+                inputMode="numeric"
+                value={n}
+                onChange={(e) => {
+                  const v = parseInt(e.target.value.replace(/\D/g, ''), 10)
+                  setN(Number.isNaN(v) ? 1 : Math.max(1, Math.min(quiz.count || 999, v)))
+                }}
+              />
+            </label>
+            <button type="button" className="btn btn-secondary btn-sm" onClick={() => onPreview({ id: video.id, t: qStart(n), label: `${n}번 문제` })}>
+              <Headphones size={18} aria-hidden="true" />
+              {n}번 문제 미리 보기 ({formatTime(qStart(n))})
+            </button>
+            {quiz.reveal > 0 && (
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => onPreview({ id: video.id, t: qStart(n) + quiz.reveal, label: `${n}번 정답` })}
+              >
+                정답 부분 ({formatTime(qStart(n) + quiz.reveal)})
+              </button>
+            )}
+          </div>
+        )}
+      </fieldset>
+    </div>
+  )
+}
+
+function SecField({ label, value, onChange, unit = '초', hint }) {
+  return (
+    <label className="field-label sec-field">
+      <span>
+        {label}
+        {hint && <span className="muted small"> · {hint}</span>}
+      </span>
+      <span className="sec-input">
+        <input
+          className="field"
+          inputMode="numeric"
+          value={value ?? ''}
+          placeholder="-"
+          onChange={(e) => {
+            const v = parseInt(e.target.value.replace(/\D/g, ''), 10)
+            onChange(Number.isNaN(v) ? null : v)
+          }}
+        />
+        <span className="muted">{unit}</span>
+      </span>
+    </label>
   )
 }
 

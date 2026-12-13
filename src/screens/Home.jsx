@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { Play, LockKeyhole, Delete, Check } from 'lucide-react'
+import { Play, LockKeyhole, Delete, Check, Shapes } from 'lucide-react'
 import HomeBackground from '../components/HomeBackground.jsx'
 import { Modal } from '../components/ui.jsx'
 import { isAdmin, setAdmin } from '../lib/storage.js'
 
 const PASSWORD = '2123'
 
-export default function Home({ onStart, onAdmin }) {
+export default function Home({ onStart, onExtras, onAdmin }) {
   const [gateOpen, setGateOpen] = useState(false)
 
   const openAdmin = () => {
@@ -28,6 +28,10 @@ export default function Home({ onStart, onAdmin }) {
           <button type="button" className="btn btn-primary btn-xl" onClick={onStart}>
             <Play size={26} aria-hidden="true" fill="currentColor" />
             게임 시작하기
+          </button>
+          <button type="button" className="btn btn-secondary btn-lg" onClick={onExtras}>
+            <Shapes size={22} aria-hidden="true" />
+            다른 퀴즈 맞추기
           </button>
           <button type="button" className="btn btn-secondary btn-lg" onClick={openAdmin}>
             <LockKeyhole size={22} aria-hidden="true" />
