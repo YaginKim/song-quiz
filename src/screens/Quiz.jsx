@@ -15,6 +15,7 @@ import {
   Mic,
   CircleAlert,
   CircleCheckBig,
+  Lightbulb,
 } from 'lucide-react'
 import { TopBar, Modal, YouTubeLink, Equalizer } from '../components/ui.jsx'
 import Scoreboard from '../components/Scoreboard.jsx'
@@ -25,6 +26,22 @@ import { reportEmbedError } from '../lib/embed.js'
 import { checkAnswer } from '../lib/answer.js'
 
 const SLICE = 5
+
+// 힌트: 글자(한글·영문·숫자)만 앞에서부터 shown개 보여 주고 나머지는 ○, 띄어쓰기·기호는 그대로
+const isLetter = (ch) => /[\p{L}\p{N}]/u.test(ch)
+const letterCount = (text) => Array.from(text || '').filter(isLetter).length
+function maskHint(text, shown) {
+  let k = 0
+  return Array.from(text || '').map((ch) => {
+    if (!isLetter(ch)) return { ch, open: true, sep: true }
+    k += 1
+    return { ch: k <= shown ? ch : '○', open: k <= shown }
+  })
+}
+const HINT_PARTS = [
+  { key: 'artist', name: '가수' },
+  { key: 'title', name: '제목' },
+]
 
 export default function Quiz({ onHome, category, song, index, total, players, roundScores, totals, showTotals, onCorrect, onNoSing, onReveal }) {
   const hostRef = useRef(null)
@@ -52,6 +69,7 @@ export default function Quiz({ onHome, category, song, index, total, players, ro
   const titleRef = useRef(null)
   const artistRef = useRef(null)
   const [result, setResult] = useState(null)
+  const [hints, setHints] = useState({ artist: 0, title: 0 }) // 힌트로 보여 준 글자 수
 
   // 문제가 바뀌면 처음 상태로, 영상은 미리 준비
   useEffect(() => {
@@ -67,6 +85,7 @@ export default function Quiz({ onHome, category, song, index, total, players, ro
     setArtist('')
     setTitle('')
     setResult(null)
+    setHints({ artist: 0, title: 0 })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [song.id])
 
@@ -223,6 +242,29 @@ export default function Quiz({ onHome, category, song, index, total, players, ro
           </div>
         </div>
 
+        {(hints.artist > 0 || hints.title > 0) && (
+          <div className="hint-board" aria-live="polite" aria-label="힌트">
+            {HINT_PARTS.filter((h) => hints[h.key] > 0).map((h) => (
+              <div key={h.key} className="hint-line">
+                <span className="hint-tag">{h.name}</span>
+                <span className="hint-word" aria-label={`${h.name} 힌트: ${maskHint(song[h.key], hints[h.key]).map((c) => c.ch).join('')}`}>
+                  {maskHint(song[h.key], hints[h.key]).map((c, i) =>
+                    c.sep ? (
+                      <span key={i} className={c.ch === ' ' ? 'hint-gap' : 'hint-sep'}>
+                        {c.ch === ' ' ? '' : c.ch}
+                      </span>
+                    ) : (
+                      <span key={i} className={`hint-ch ${c.open ? 'is-open' : ''}`}>
+                        {c.ch}
+                      </span>
+                    ),
+                  )}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+
         <div className="slices" aria-label="들은 구간">
           {Array.from({ length: slots }, (_, k) => {
             const fill = Math.min(1, Math.max(0, (maxHeard - k * SLICE) / SLICE))
@@ -248,6 +290,10 @@ export default function Quiz({ onHome, category, song, index, total, players, ro
           <button type="button" className="btn btn-ghost btn-reveal" onClick={() => { if (active) stopAt(); setStep('skip') }}>
             <CircleCheckBig size={20} aria-hidden="true" />
             맞은 걸로 치고 넘어가기
+          </button>
+          <button type="button" className="btn btn-mint btn-hint" onClick={() => setStep('hint')}>
+            <Lightbulb size={20} aria-hidden="true" />
+            힌트
           </button>
         </div>
         <div className="qa-main">
@@ -302,6 +348,43 @@ export default function Quiz({ onHome, category, song, index, total, players, ro
               {p.chant && <span className="who-chant">“{p.chant}”</span>}
             </button>
           ))}
+        </div>
+      </Modal>
+
+      {/* 힌트: 가수·제목 중 골라서 한 글자씩 더 보여 주기 */}
+      <Modal open={step === 'hint'} onClose={() => setStep(null)} label="힌트" className="modal-wide modal-hint">
+        <div className="modal-head">
+          <div>
+            <h2 className="modal-title">어떤 힌트를 볼까요?</h2>
+            <p className="modal-body">누를 때마다 한 글자씩 더 보여 줘요.</p>
+          </div>
+          <button type="button" className="btn btn-secondary" onClick={() => setStep(null)}>
+            취소
+          </button>
+        </div>
+        <div className="hint-pick">
+          {HINT_PARTS.map((h) => {
+            const total = letterCount(song[h.key])
+            const shown = hints[h.key]
+            const done = total === 0 || shown >= total
+            return (
+              <button
+                key={h.key}
+                type="button"
+                className="btn hint-btn"
+                disabled={done}
+                onClick={() => {
+                  setHints((v) => ({ ...v, [h.key]: Math.min(total, v[h.key] + 1) }))
+                  setStep(null)
+                }}
+              >
+                <span className="hint-btn-name">{h.name}</span>
+                <span className="hint-btn-meta">
+                  {total === 0 ? '정답이 비어 있어요' : done ? '다 보였어요' : shown === 0 ? '첫 글자 보기' : `${shown + 1}글자까지 보기`}
+                </span>
+              </button>
+            )
+          })}
         </div>
       </Modal>
 
