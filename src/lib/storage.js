@@ -193,17 +193,30 @@ export function shuffle(arr) {
 // [전체 노래]: 모든 분류의 노래를 합친 분류. 저장하지 않고 그때그때 만든다.
 // 같은 영상 + 같은 시작 시각이면 같은 문제로 보고 한 번만 넣는다.
 export const ALL_ID = '__all__'
-export function allSongsCategory(data) {
+// 여러 분류를 합친 묶음: 같은 노래(같은 영상·같은 시작 시각)는 한 번만
+export function mergeCategories(categories, { id, name, questionCount }) {
   const seen = new Set()
   const songs = []
-  for (const c of data.categories)
+  for (const c of categories)
     for (const s of playableSongs(c)) {
       const key = `${parseYouTube(s.quiz.url).id}@${s.quiz.start || 0}`
       if (seen.has(key)) continue
       seen.add(key)
       songs.push(s)
     }
-  return { id: ALL_ID, name: '전체 노래', questionCount: data.allQuestionCount || 10, songs }
+  return { id, name, questionCount, songs }
+}
+
+export function allSongsCategory(data) {
+  return mergeCategories(data.categories, { id: ALL_ID, name: '전체 노래', questionCount: data.allQuestionCount || 10 })
+}
+
+// 고른 분류만 합치기: 이름은 "A + B", 4개 이상이면 "A 외 3개"
+export const MIX_PREFIX = '__mix__:'
+export function mixCategory(data, ids) {
+  const cats = data.categories.filter((c) => ids.includes(c.id))
+  const name = cats.length <= 3 ? cats.map((c) => c.name).join(' + ') : `${cats[0].name} 외 ${cats.length - 1}개`
+  return mergeCategories(cats, { id: MIX_PREFIX + cats.map((c) => c.id).join(','), name, questionCount: data.allQuestionCount || 10 })
 }
 
 // 문제 수 선택지: 10곡부터 5곡씩, 곡 수보다 적은 것까지 + 마지막에 전체
