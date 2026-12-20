@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1797796646856,
+  "updatedAt": 1797807272108,
   "allQuestionCount": 10,
   "quizzes": [
     {
@@ -1581,6 +1581,111 @@
             "intro": 2,
             "chorus": null,
             "chorus2": 73
+          }
+        },
+        {
+          "id": "smxwfbg1yy0ne",
+          "artist": "빅뱅",
+          "title": "기립",
+          "artistAliases": [
+            "bigbang",
+            "big bang"
+          ],
+          "titleAliases": [
+            "GiiiRIP",
+            "giiirip"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/O-pI5gMbpMI?si=p5KUfeV95EKR-su2",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/m01zMSCPTBk?si=l2RbgFtVGVHCtEHZ",
+            "intro": 0,
+            "chorus": null,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxwfggrmvbv8",
+          "artist": "빅뱅",
+          "title": "BiiiG",
+          "artistAliases": [
+            "bigbang",
+            "big bang"
+          ],
+          "titleAliases": [
+            "biiig"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/MV9pXdcPZxo?si=vr9xjDjMg3gsQFOV",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/sYQenbulSAg?si=0bcq7sXgdw_PtTeN",
+            "intro": 7,
+            "chorus": 51,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxwfpbuy9ckn",
+          "artist": "빅뱅",
+          "title": "봄여름가을겨울(still life)",
+          "artistAliases": [
+            "big bang",
+            "bigbang"
+          ],
+          "titleAliases": [
+            "봄여름가을겨울",
+            "still life",
+            "봄 여름 가을 겨울"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/QCCGjTYNVh8?si=n5RAt0AymY7D9XUN",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/wiTFaW-QqVk?si=9uradheqZh9hXfa8",
+            "intro": 8,
+            "chorus": 42,
+            "chorus2": 105
+          }
+        },
+        {
+          "id": "smxwfxznkg56w",
+          "artist": "빅뱅",
+          "title": "home sweet home",
+          "artistAliases": [
+            "big bang",
+            "bigbang"
+          ],
+          "titleAliases": [
+            "홈 스윗 홈",
+            "홈스위트홈",
+            "homesweethome"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/EkoS0426BeQ?si=yTIhrn5fw1UC4LsR",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/Kv_I8iPJOSg?si=mZbGcJw8fXUGGuXc",
+            "intro": 11,
+            "chorus": 35,
+            "chorus2": null
           }
         }
       ]
