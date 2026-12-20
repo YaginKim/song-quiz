@@ -1,6 +1,7 @@
 {
   "version": 1,
-  "updatedAt": 1797192650940,
+  "updatedAt": 1797796646856,
+  "allQuestionCount": 10,
   "quizzes": [
     {
       "id": "q-idol",
@@ -46,7 +47,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/SR7aiPTvmm0?si=5N9Phrf6M_69DW-O",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/0bwwybgkR4E?si=mbPKIygr2g59RAtF",
@@ -66,7 +70,10 @@
           "titleAliases": [],
           "quiz": {
             "url": "https://youtu.be/5mpQHCqKZQI?si=tYK-cKQEQw7mGbFf",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/V52zIXDnMr8?si=j0dSCoRJb7Sz2zzx",
@@ -89,7 +96,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/J0TwJpMmbwc?si=Fdlm3aSnkyw-DjrY",
-            "start": 10
+            "start": 10,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/e9hOjHTHWhI?si=cEGr_tcPZlQfzRFN",
@@ -108,7 +118,10 @@
           "titleAliases": [],
           "quiz": {
             "url": "https://youtu.be/DXHkgWOa_Ew?si=_u8Mz9NPw27QpI_F",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/obQmBmb4gqo?si=wdApn5cVgbYmbibj",
@@ -128,7 +141,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/RQ6jhUEw-7A?si=FK687_SaiGoHXxao",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/Bfw2dE2-DpQ?si=265_KVDgl4j9ZH26",
@@ -148,7 +164,10 @@
           "titleAliases": [],
           "quiz": {
             "url": "https://youtu.be/3PHE6YsFNN8?si=FM5ODMV4wO6Abz6D",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/flWBR1dqyo0?si=NjPsBkxJz836T1Jw",
@@ -165,7 +184,10 @@
           "titleAliases": [],
           "quiz": {
             "url": "https://youtu.be/GpUelwfBe-w?si=IBq81YbQwN7UXkI9",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/pE0eZJHKMxs?si=xcu-vfweUksFJGqc",
@@ -190,7 +212,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/hE-HSDFUoLE?si=FPTQFH6gY5WL5nJJ",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/Irxh5I90YfY?si=a8xOka-_Dp81oFxm",
@@ -209,7 +234,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/X4w0wm5UVXY?si=-hBZb-UQ0ySQjoky",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/3gA79nZpOks?si=ZAvE_KXHuut1iqQv",
@@ -228,7 +256,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/IgvRBuSG9lY?si=SdckJRsA0jokJ2wa",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/dT_h9y_28zs?si=aeYUEaasqIH8SzR4",
@@ -249,7 +280,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/Ddw83SZD6Go?si=f58beseJYd5f3Y4p",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/BM03Qwvrspg?si=j8Qa83q7qGz98mKm",
@@ -270,7 +304,10 @@
           "titleAliases": [],
           "quiz": {
             "url": "https://youtu.be/JB3Zq7JBbHo?si=xie9u_-FOsndgCwl",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/jyt22h2hKRM?si=GOs2JjaajdOzarv2",
@@ -294,7 +331,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/V5co8Q3IyS4?si=-v2lH9hiZMgzyUNj",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/uabgjq9TINM?si=tZRC64U8ZwAIYMEV",
@@ -317,7 +357,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/In1pwHylFo8?si=76Ps4yLmDrJHhuQu",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/6itOz5VtYE0?si=DY5wlYaaXUFE3JOv",
@@ -338,7 +381,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/V6WWJNpIJN4?si=h6SMTBWBpWhA3Aky",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/NbmtT4n2hyk?si=V1dWqhl_YfgLZMqZ",
@@ -359,7 +405,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/uEsT7K_X7Pw?si=1dIHLHz-5W6_ux6C",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/HtzFBF_mWCI?si=bnAY7i99tali08uc",
@@ -381,7 +430,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/gz0o5HLbtOw?si=s1mxYyYC9lFrwScr",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/rytgRhcXvsk?si=jtWPBiAl3R0xIgxs",
@@ -403,7 +455,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/E4asvdt9B5E?si=a3hPawjsn5siLKdK",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/e4QBYE37ttg?si=YpMtf-2m5bP6BNcg",
@@ -426,7 +481,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/Y_nfGFZonpE?si=aux3CcOVAlsUbIKq",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/Q_HRSRS_Kag?si=WvvAGwQsjlOagUcq",
@@ -445,7 +503,10 @@
           "titleAliases": [],
           "quiz": {
             "url": "https://youtu.be/AebHkM7LDaE?si=fmyGBLXczFspHwmT",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/Yg1zYc-sX5Y?si=Gj_zOG-7e0rzSx8x",
@@ -466,7 +527,10 @@
           "titleAliases": [],
           "quiz": {
             "url": "https://youtu.be/D6pOyeeAI5g?si=3ez7pvZFvlIZwpLV",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/Vgd9Jk1qC5E?si=w99IRAFlG8cKyWlv",
@@ -488,7 +552,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/jw1Y_2YIItQ?si=8GrvLzRLsiGT0FGX",
-            "start": 30
+            "start": 30,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/tH4qMsvblks?si=BU2FrosNmcGcL2fu",
@@ -507,13 +574,85 @@
           ],
           "quiz": {
             "url": "https://youtu.be/RzKmnfJErNA?si=JMSlLZmiHCiXVYtp",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/SNZVRuNv_mI?si=extI9zMf4cEE4vV7",
             "intro": 10,
             "chorus": 52,
             "chorus2": null
+          }
+        },
+        {
+          "id": "smxw6uugi4n09",
+          "artist": "싸이",
+          "title": "강남스타일",
+          "artistAliases": [
+            "psy",
+            "Psy"
+          ],
+          "titleAliases": [
+            "강남 스타일"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/8ldlWWxXEac?si=AobeokPXs6NsGupY",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/YkwCmIi3JnI?si=82PInAVHIcUBI0ND",
+            "intro": 15,
+            "chorus": 44,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxw6xvou4dbj",
+          "artist": "성시경",
+          "title": "내게 오는 길",
+          "artistAliases": [],
+          "titleAliases": [
+            "내게오는길"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/XydATdD36mw?si=lS3tfiQJ3kBjyU2z",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/bLTMCuPECWo?si=7yDv4DpIcBaNTpXj",
+            "intro": 12,
+            "chorus": 63,
+            "chorus2": 184
+          }
+        },
+        {
+          "id": "smxw8on4hv8cs",
+          "artist": "박효신",
+          "title": "추억은 사랑을 닮아",
+          "artistAliases": [],
+          "titleAliases": [
+            "추억은사랑을닮아"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/BW7E8NAe0Qo?si=wmcZvYDmimJhJ2DD",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/_OkeBBtGLz8?si=ZbFYP6NHgXYCsuPM",
+            "intro": 9,
+            "chorus": 100,
+            "chorus2": 200
           }
         }
       ]
@@ -538,7 +677,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/YP6Mck77J2c?si=7dAF9Fz9hhlVFamk",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/K-SukFVUbD0?si=nUSQ6a4ajo9MN6Z8",
@@ -562,7 +704,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/dwNrkaWPc5g?si=pdti7y_bj7Pv8zBG",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/ipvW5lXwxOo?si=uthekW_9S1T4Pdkk",
@@ -584,7 +729,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/_y6c8ATG2L8?si=zcv4D5hM7jG0sXSO",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/eHvQUp4t7pc?si=LFLdbOBFlZiFk7Ba",
@@ -607,7 +755,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/2GGmuHy1C_M?si=1U9PNGnAnCzthYX_",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/SJG-QxlmLjw?si=jSqrJW4kKxFpp-e6",
@@ -630,7 +781,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/O_vygMsjXEs?si=FpXY6YQCIYPfVHQ1",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/IUUNNHWPT8c?si=T8dtxNL9w16w7RxZ",
@@ -653,7 +807,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/B-AqBu0D0q8?si=UoCCBeJLtzg5Xx4q",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/bXJzbHSTyKc?si=OK4lzVUyJj8kRI6c",
@@ -676,7 +833,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/YhMFInv1Clc?si=uAHqFtn1Zcmeq1Xa",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/RUfNtkDX0Lc?si=pfOYgYFNxdwgAu6Y",
@@ -703,7 +863,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/dQEkjqWsyHw?si=keGVxjHJNWj253Mh",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/vwxxXKndHeQ?si=MRBbngkJ_D72LMzD",
@@ -723,7 +886,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/8diBGaW4Mh4?si=BLlALkNWMKpC4z7A",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/v_Br814aeYU?si=eNbKoEetxt6zjixO",
@@ -746,7 +912,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/YUE3QBM0Mrc?si=S2vjJ2J1RC9TiKtb",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/-gpohwN6DxM?si=2G2GSIPFOV0atV3m",
@@ -767,7 +936,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/rrZxGvUSeAE?si=8e3xf6CfxqXtiGu9",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/9Ydh_9ya2dU?si=tN1fO8LANsVfBJWx",
@@ -793,7 +965,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/961H1fUxCMQ?si=aPmYIyJ32k_DsKN3",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/zsLYupjDco4?si=Iy2TBIY5ET6HEVmE",
@@ -816,7 +991,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/fE47f5RYmzc?si=Wm4QBqyXwkHC3mEJ",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/5LB2miPCWjs?si=wjeGpmEE34cYibp9",
@@ -838,7 +1016,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/eyUZPAIGcvc?si=jRdMsHFlkWVy5Mvi",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/9dg8uwLU5Yk?si=neexm7x27qx_8rf0",
@@ -861,7 +1042,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/utoPpShC7bE?si=no1v4s3sHK3bxhFx",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/MRlwXQAHVNg?si=ejUoNxreMgWG3oJJ",
@@ -884,7 +1068,10 @@
           ],
           "quiz": {
             "url": "https://youtu.be/1MlQdzT8YFs?si=1W2YEhP8EBKsmz1I",
-            "start": 6
+            "start": 6,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "https://youtu.be/MpmYTTTy9zA?si=E65Egn1RpjlzmDP1",
@@ -895,13 +1082,804 @@
         },
         {
           "id": "smxgiefold4un",
+          "artist": "코르티스",
+          "title": "redred",
+          "artistAliases": [
+            "cortis"
+          ],
+          "titleAliases": [
+            "red red",
+            "레드 레드",
+            "레드레드"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/rQbXS_GvYx8?si=e5mw5RyXtCu9wKpT",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/BSdLxV65P5s?si=CHzTnt1A3BlaSYta",
+            "intro": 0,
+            "chorus": null,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxw62o0o38df",
+          "artist": "베스티",
+          "title": "연애의 조건",
+          "artistAliases": [
+            "besti"
+          ],
+          "titleAliases": [
+            "연애의조건"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/ABZBykY8ZFI?si=d8qlto-BHaDBeS4s",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/qzWsB8KBV-c?si=h2WUWANg2ID1Xy69",
+            "intro": 13,
+            "chorus": 62,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxw64xtgzcmp",
+          "artist": "레인보우",
+          "title": "A",
+          "artistAliases": [
+            "rainbow"
+          ],
+          "titleAliases": [
+            "에이"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/QUELOYRIEww?si=zmUa_cPdjC0yXAVJ",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/yfZCO45qW7E?si=TN0W_dY_6KsL9Lym",
+            "intro": 2,
+            "chorus": 64,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxw67l4oa9pl",
+          "artist": "엔플라잉",
+          "title": "flashback",
+          "artistAliases": [
+            "n.flying",
+            "N.flying"
+          ],
+          "titleAliases": [
+            "flash back",
+            "Flashback",
+            "플래시백"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/--sRwXp9aHY?si=_Tg3HeSwrnNmB2AK",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/6gTC4lhAQFc?si=-qz4AA30jE53g1v_",
+            "intro": 8,
+            "chorus": 54,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxw6bts455n9",
+          "artist": "리센느",
+          "title": "pretty girl",
+          "artistAliases": [
+            "rescene"
+          ],
+          "titleAliases": [
+            "prettygirl",
+            "프리티걸"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/Q5TY_mAShDg?si=L4SiNNwUgN4Kx9fi",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/JuggKsruT6o?si=OXyR4N75IGNCUJ4B",
+            "intro": 0,
+            "chorus": 64,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxw6eh3iatth",
+          "artist": "티아라",
+          "title": "roly-poly",
+          "artistAliases": [
+            "t-ara"
+          ],
+          "titleAliases": [
+            "roly poly",
+            "롤리폴리",
+            "롤리 폴리"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/lpnzJFdetKM?si=22FbDccJSSts3Ic2",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/7PexKrMsLEM?si=HpIcESpFMIfDcja0",
+            "intro": 3,
+            "chorus": 55,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxw6h6i80n9a",
+          "artist": "르세라핌",
+          "title": "antifragile",
+          "artistAliases": [
+            "le sserafim",
+            "lesserafim"
+          ],
+          "titleAliases": [
+            "안티프래질",
+            "안티프라질",
+            "안티프레질",
+            "안티프래자일",
+            "안티프레자일"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/KTGilSHsKOI?si=O5meUSeSJ2P3GQ3H",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/tadlQRGZ7Oo?si=DiVwjaYHxD-yO2bj",
+            "intro": 0,
+            "chorus": 30,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxw6lemmbqek",
+          "artist": "aespa",
+          "title": "supernova",
+          "artistAliases": [
+            "에스파"
+          ],
+          "titleAliases": [
+            "슈퍼노바",
+            "수퍼노바"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/zw_X_uet7zA?si=clDxe-6jIjJQR_XY",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/yBpOETykQMg?si=haDQEyvCMjv-20SX",
+            "intro": 0,
+            "chorus": 38,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxw6nlg2sv8l",
+          "artist": "아일릿",
+          "title": "magnetic",
+          "artistAliases": [
+            "illit"
+          ],
+          "titleAliases": [
+            "마그네틱",
+            "마그네릭",
+            "매그네틱",
+            "마그내틱"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/dvhFuR5cIjA?si=TZ-IdgXArrNaJMpQ",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/DMAFdkanR3U?si=kOtzQ5CtzHNW634I",
+            "intro": 0,
+            "chorus": 38,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxw73jcevmic",
+          "artist": "방탄소년단",
+          "title": "Dynamite",
+          "artistAliases": [
+            "BTS",
+            "bts"
+          ],
+          "titleAliases": [
+            "dynamite",
+            "다이너마이트"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/w-JxQH7r1yQ?si=SpfiIf1a--sokTe5",
+            "start": 0,
+            "intro": 5,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/0IZ1y67loGM?si=GbAWSjRLSEH47fwb",
+            "intro": 0,
+            "chorus": 43,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxw76q0lgmmm",
+          "artist": "아일릿",
+          "title": "체포하겠어",
+          "artistAliases": [
+            "illit"
+          ],
+          "titleAliases": [],
+          "quiz": {
+            "url": "https://youtu.be/a_BYX_dv2wc?si=ykXI0gxuJBmYFKaU",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/xWTRUL5GhM4?si=Ar9Hls0TiB1BZyyV",
+            "intro": 7,
+            "chorus": 53,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxw7ryn56tfs",
+          "artist": "소연",
+          "title": "퇴사할게여",
+          "artistAliases": [],
+          "titleAliases": [],
+          "quiz": {
+            "url": "https://youtu.be/oFmsO_8_jaQ?si=pmlcV5GXZtIcKYv-",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/tfS1T7NDYAI?si=EuakgvDjnKhK3yh5",
+            "intro": 0,
+            "chorus": 35,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxw7uj5pswga",
+          "artist": "A20 LITE",
+          "title": "NEON",
+          "artistAliases": [
+            "a20 lite",
+            "a20",
+            "에이투오 라이트",
+            "에이투오라이트"
+          ],
+          "titleAliases": [
+            "neon",
+            "네온"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/5huyGCr8PLI?si=sG1GzH6GBEE4e25y",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/nrc9aXsjQJU?si=JfmLdbbgI5sX9wuo",
+            "intro": 0,
+            "chorus": 58,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxw8w8uaks4d",
+          "artist": "QWER",
+          "title": "고민중독",
+          "artistAliases": [
+            "qwer"
+          ],
+          "titleAliases": [
+            "고민 중독"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/BUGsXjNRi_Y?si=0lE27q1XQez0uba-",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/MbbVW2Ps_Hc?si=05mYoCJ1JljdroyK",
+            "intro": 0,
+            "chorus": 41,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxw8z3egh3wi",
+          "artist": "이클립스",
+          "title": "소나기",
+          "artistAliases": [
+            "eclipse"
+          ],
+          "titleAliases": [],
+          "quiz": {
+            "url": "https://youtu.be/VdmLB4abVyU?si=lekowjD8BjS0ey4T",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/cvee1sPfe1k?si=BxmzQH4F_NuUoIyG",
+            "intro": 12,
+            "chorus": 52,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxw945ms1h8o",
+          "artist": "리센느",
+          "title": "LOVE ATTACK",
+          "artistAliases": [
+            "rescene"
+          ],
+          "titleAliases": [
+            "love attack",
+            "loveattack",
+            "러브 어택",
+            "러브어택"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/0EW3bc4CcLc?si=GohPXi5iXie0N8xo",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/fzII9rFtOS4?si=tVjPajbktuD4kqX8",
+            "intro": 0,
+            "chorus": 36,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxw96m37xq5f",
+          "artist": "이창섭",
+          "title": "천상연",
+          "artistAliases": [],
+          "titleAliases": [],
+          "quiz": {
+            "url": "https://youtu.be/S6DQ8VvNkdo?si=gRtYdlNBHIehUR-S",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/6mAPazti2NA?si=ADI81LmP28pDvO4G",
+            "intro": 7,
+            "chorus": 65,
+            "chorus2": 155
+          }
+        },
+        {
+          "id": "smxw9d8c8u5l3",
+          "artist": "아일릿",
+          "title": "it's me",
+          "artistAliases": [
+            "illit"
+          ],
+          "titleAliases": [
+            "잇츠 미",
+            "잇츠미"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/HgZlLC8Leq0?si=aQ24ZthkOBlJrkkR",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/RxSnlpIrUZU?si=0b2KEx_4j0WyE8WP",
+            "intro": 0,
+            "chorus": 30,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxw9gfvtpbgw",
+          "artist": "IVE",
+          "title": "REBEL HEART",
+          "artistAliases": [
+            "아이브",
+            "ive"
+          ],
+          "titleAliases": [
+            "rebel heart",
+            "레벨 하트",
+            "레벨하트",
+            "rebelheart"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/axKI-x5N0xM?si=TVx9GkSeGJWgnMFL",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/UdihCeqRQ5Y?si=Bn_gouXGFjx6vLs_",
+            "intro": 0,
+            "chorus": 87,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxw9ksdd1p6y",
+          "artist": "IVE",
+          "title": "LOVE DIVE",
+          "artistAliases": [
+            "ive",
+            "아이브"
+          ],
+          "titleAliases": [
+            "love dive",
+            "lovedive",
+            "러브다이브",
+            "러브 다이브"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/2FPmHs3p6cE?si=lnVCGp-qOiUdjS_k",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/pDg3Xq68Paw?si=OSGU2RB8GXeS2FXI",
+            "intro": 2,
+            "chorus": null,
+            "chorus2": 73
+          }
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "name": "포브스선정 특수학교 탑100",
+      "questionCount": 10,
+      "songs": [
+        {
+          "id": "smxw797dh0hpv",
+          "artist": "안예은",
+          "title": "문어의 꿈",
+          "artistAliases": [],
+          "titleAliases": [
+            "문어의꿈"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/QIQvtXFmR9c?si=XcgB25hZlOCEKPyr",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/NPc_V1Nb43U?si=M2bxXWqPs1lPBucK",
+            "intro": 12,
+            "chorus": 45,
+            "chorus2": 137
+          }
+        }
+      ]
+    },
+    {
+      "id": "cmxgh7m7p2l05",
+      "name": "RWK픽 이게MZ지",
+      "questionCount": 10,
+      "songs": [
+        {
+          "id": "smxw6q9662efq",
+          "artist": "hynn",
+          "title": "시든 꽃에 물을 주듯",
+          "artistAliases": [
+            "흰",
+            "박혜원"
+          ],
+          "titleAliases": [
+            "시든꽃에물을주듯"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/dFq9sfWmyw4?si=OuPrTdFk7dSbl33D",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/iYQzzqx57Z8?si=i8IalZMmwDklyzIP",
+            "intro": 2,
+            "chorus": 45,
+            "chorus2": 105
+          }
+        },
+        {
+          "id": "smxw6tylw12wh",
+          "artist": "이하이",
+          "title": "한숨",
+          "artistAliases": [],
+          "titleAliases": [
+            "한 숨"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/Zoabh-z9IdE?si=NiBrgCJDuAXr5MRU",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/GOTGFs_rZWk?si=OUIonEn3f1ER1YZ8",
+            "intro": 12,
+            "chorus": 75,
+            "chorus2": 179
+          }
+        },
+        {
+          "id": "smxw7iuctcg8v",
+          "artist": "거미",
+          "title": "love wins all",
+          "artistAliases": [
+            "gummy"
+          ],
+          "titleAliases": [
+            "러브 윈스 올",
+            "러브윈스올",
+            "lovewinsall"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/xI0p83qPWPg?si=TT34Vkgzw3fTjLI8",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/XFTDJMq06nY?si=Qq4dc530KOCcZ3oJ",
+            "intro": 19,
+            "chorus": 68,
+            "chorus2": 205
+          }
+        },
+        {
+          "id": "smxw7mjhhs4mm",
+          "artist": "검정치마",
+          "title": "기다린 만큼, 더",
+          "artistAliases": [
+            "검정 치마"
+          ],
+          "titleAliases": [
+            "기다린만큼 더",
+            "기다린만큼더",
+            "기다린 만큼 더"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/eiZrmUtbPjg?si=IbDR6cEBdhQrIs-5",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/pazm5yr0lCE?si=irl5dKbZNurkzkiS",
+            "intro": 14,
+            "chorus": 113,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxw7qbmhev4n",
+          "artist": "한로로",
+          "title": "0+0",
+          "artistAliases": [],
+          "titleAliases": [],
+          "quiz": {
+            "url": "https://youtu.be/jVVEDkm9Erk?si=9piGEgWLE1lQbxOY",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/Fl9X39lKK_g?si=prl6TZqopa-cbDw5",
+            "intro": 12,
+            "chorus": 53,
+            "chorus2": 113
+          }
+        },
+        {
+          "id": "smxw7yr9m7g8g",
+          "artist": "WOODZ",
+          "title": "Drowning",
+          "artistAliases": [
+            "우즈",
+            "woodz"
+          ],
+          "titleAliases": [
+            "drowning",
+            "드라우닝"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/ind5s1jyNQ4?si=YwyH1S2qZCzW9Bjc",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/2ET422aZ3Ow?si=kVFQFkQQQa2miBh5",
+            "intro": 14,
+            "chorus": 55,
+            "chorus2": 185
+          }
+        },
+        {
+          "id": "smxw82z5rurnu",
+          "artist": "10cm",
+          "title": "너에게 닿기를",
+          "artistAliases": [
+            "권정열"
+          ],
+          "titleAliases": [
+            "너에게닿기를"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/Jy6LL7YbT7c?si=rgyBrckFam8UMfvQ",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/aCTDWnSbnVg?si=9kbCnokL7-GZ1CwD",
+            "intro": 7,
+            "chorus": 31,
+            "chorus2": 85
+          }
+        },
+        {
+          "id": "smxw8941php5m",
+          "artist": "악뮤",
+          "title": "기쁨, 슬픔, 아름다운 마음",
+          "artistAliases": [
+            "악동뮤지션",
+            "AKMU",
+            "akmu"
+          ],
+          "titleAliases": [
+            "기쁨 슬픔 아름다운 마음",
+            "아름다운마음"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/zcE--_x1bFc?si=CFFFv6O2Ejblh4aV",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/xFPKN6pkGmI?si=krnReTbFGqwpueGN",
+            "intro": 0,
+            "chorus": 71,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxw8ed58j3cf",
+          "artist": "이찬혁",
+          "title": "멸종위기사랑",
+          "artistAliases": [
+            "akmu",
+            "악뮤",
+            "악동뮤지션"
+          ],
+          "titleAliases": [
+            "멸종 위기 사랑"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/9c4FDIA5A9M?si=oGvqxzixZ2PP1NXI",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/wIzx0kodfao?si=bVW1twICG5ufOT_p",
+            "intro": 16,
+            "chorus": 46,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxw8i67szw7s",
+          "artist": "이수현",
+          "title": "푸른 산호초",
+          "artistAliases": [
+            "악동뮤지션",
+            "악뮤",
+            "akmu",
+            "AKMU"
+          ],
+          "titleAliases": [
+            "푸른산호초"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/1KLsFE3pZoU?si=Jg1dAoG4hIv2SHCT",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/y0VT1GrlvkU?si=GqEOaMLY9A5POuEU",
+            "intro": 10,
+            "chorus": 80,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxw96c7l1t1a",
           "artist": "",
           "title": "",
           "artistAliases": [],
           "titleAliases": [],
           "quiz": {
             "url": "",
-            "start": 0
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
           },
           "sing": {
             "url": "",
@@ -911,18 +1889,6 @@
           }
         }
       ]
-    },
-    {
-      "id": "c2",
-      "name": "포브스선정 특수학교 탑100",
-      "questionCount": 10,
-      "songs": []
-    },
-    {
-      "id": "cmxgh7m7p2l05",
-      "name": "RWK픽 새벽노래",
-      "questionCount": 10,
-      "songs": []
     }
   ]
 }
