@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Megaphone, Ear, Mic, ListMusic, Users, Trophy, LayoutGrid, ChevronLeft, ChevronRight, Play, SkipForward } from 'lucide-react'
+import { Megaphone, Ear, Mic, ListMusic, Users, Trophy, LayoutGrid, ChevronLeft, ChevronRight, Play, SkipForward, Lightbulb } from 'lucide-react'
 import { TopBar } from '../components/ui.jsx'
 
 const STEPS = [
@@ -14,7 +14,6 @@ const STEPS = [
     icon: Ear,
     title: '듣고, 손 들고, 외치기',
     body: '노래를 3~5초 정도 듣고 손을 들면서 자신이 정한 구호를 외쳐요.',
-    note: '모르겠으면 초록색 [힌트]! 가수나 제목을 골라 누를 때마다 한 글자씩 더 보여 줘요.',
   },
   { icon: ListMusic, title: '가수와 제목 맞히기', body: '가수와 노래 제목을 말하고, 화면에 가수를 먼저 쓰고 [다음], 노래 제목을 쓰고 [제출]해요.' },
   {
@@ -24,6 +23,12 @@ const STEPS = [
   },
   { icon: Users, title: '친구와 함께 부르기', body: '혼자 부르기 힘들다면 최대 2명을 골라 함께 불러요.' },
   { icon: Trophy, title: '점수', body: '맞히고 노래까지 부르면 3점, 맞히기만 하면 2점, 함께 불러 준 친구는 1점씩!', score: true },
+  {
+    icon: Lightbulb,
+    title: '힌트',
+    body: '모두 30초 넘게 들어도 모르겠거나, 모두 틀렸을 때는 초록색 [힌트]를 볼 수 있어요.',
+    note: '가수나 제목을 골라 누를 때마다 한 글자씩 더 보여 줘요. 힌트를 봐도 점수는 그대로!',
+  },
 ]
 
 export default function Tutorial({ onHome, onDone }) {
