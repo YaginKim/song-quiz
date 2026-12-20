@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1797807272108,
+  "updatedAt": 1797808895645,
   "allQuestionCount": 10,
   "quizzes": [
     {
@@ -1682,9 +1682,176 @@
             "chorus2": null
           },
           "sing": {
-            "url": "https://youtu.be/Kv_I8iPJOSg?si=mZbGcJw8fXUGGuXc",
-            "intro": 11,
-            "chorus": 35,
+            "url": "https://youtu.be/E84K5X25DwM?si=C7kgG500kdNfP20o",
+            "intro": 12,
+            "chorus": 48,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxwg5gw4ctvi",
+          "artist": "빅뱅",
+          "title": "last dance",
+          "artistAliases": [
+            "big bang",
+            "bigbang"
+          ],
+          "titleAliases": [
+            "라스트댄스",
+            "라스트 댄스"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/w2Qex0zIKJs?si=BrxHmgNy8vDjTB16",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/OIAs-bOxyIo?si=t14-HRhDvDR2LwoS",
+            "intro": 0,
+            "chorus": 78,
+            "chorus2": 191
+          }
+        },
+        {
+          "id": "smxwgbyk2dao2",
+          "artist": "G-DRAGON",
+          "title": "그XX",
+          "artistAliases": [
+            "bigbang",
+            "big bang",
+            "g-dragon",
+            "지드래곤",
+            "지-드래곤",
+            "G-dragon",
+            "빅뱅",
+            "권지용"
+          ],
+          "titleAliases": [
+            "그xx"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/4Zo1IEhg9K8?si=PpCNXhpk32kNL7l1",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/BY0EYLfqUXk?si=KKlTqKfN4YqiQPXA",
+            "intro": 0,
+            "chorus": 50,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxwge353729z",
+          "artist": "빅뱅",
+          "title": "This love",
+          "artistAliases": [
+            "big bang",
+            "bigbang",
+            "권지용",
+            "g-dragon"
+          ],
+          "titleAliases": [
+            "this love",
+            "thislove",
+            "디스러브",
+            "디스 러브"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/nKmHH26IKms?si=jXCxXT1KEsKV2D-p",
+            "start": 0,
+            "intro": null,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/G3Dj-6_ba_w?si=aWCeoKs9AMgIV2mo",
+            "intro": 7,
+            "chorus": 38,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxwgi9at9afr",
+          "artist": "빅뱅",
+          "title": "우리 사랑하지 말아요",
+          "artistAliases": [
+            "bigbang",
+            "big bang"
+          ],
+          "titleAliases": [
+            "우리 사랑 하지 말아요",
+            "우리사랑하지말아요"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/qc2CHXsWC0g?si=xmrEFl5bJdJpcNL_",
+            "start": 0,
+            "intro": 0,
+            "chorus": null,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/6gSPKWlTkBM?si=OTUwU49EtyKot-i_",
+            "intro": 2,
+            "chorus": null,
+            "chorus2": 80
+          }
+        },
+        {
+          "id": "smxwgooa51euh",
+          "artist": "빅뱅",
+          "title": "dirty cash",
+          "artistAliases": [
+            "bigbang",
+            "big bang"
+          ],
+          "titleAliases": [
+            "더리캐시",
+            "더리캐쉬",
+            "더티캐쉬",
+            "더티 캐쉬",
+            "더티 캐시"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/phFMdNIktJg?si=HXXi67TXAdKj48Ur",
+            "start": 0,
+            "intro": 12,
+            "chorus": null,
+            "chorus2": 60
+          },
+          "sing": {
+            "url": "https://youtu.be/jcriJO5DEec?si=VtgUBi7vUQ9li8rZ",
+            "intro": 13,
+            "chorus": null,
+            "chorus2": null
+          }
+        },
+        {
+          "id": "smxwgut8b5qeg",
+          "artist": "빅뱅",
+          "title": "hallelujah",
+          "artistAliases": [
+            "bigbang",
+            "big bang"
+          ],
+          "titleAliases": [
+            "할렐루야"
+          ],
+          "quiz": {
+            "url": "https://youtu.be/ne-ACahP-z8?si=_GMKK8ZX0bBMa2aH",
+            "start": 0,
+            "intro": 5,
+            "chorus": 69,
+            "chorus2": null
+          },
+          "sing": {
+            "url": "https://youtu.be/dHs_ijfSyVM?si=-Do4RERttfJ4j-Eb",
+            "intro": 7,
+            "chorus": 71,
             "chorus2": null
           }
         }
