@@ -3046,3 +3046,16 @@ a.cat-btn[aria-disabled='true'] {
     font-size: 24px;
   }
 }
+
+/* 폰 가로: 튜토리얼 글이 길어도 아래 버튼을 덮지 않게 */
+@media (max-height: 480px) {
+  .tut-card {
+    overflow-y: auto;
+  }
+  .tut-icon {
+    display: none;
+  }
+  .tut-note {
+    font-size: 22px;
+  }
+}
